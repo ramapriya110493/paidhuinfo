@@ -1,25 +1,28 @@
 import React, { useEffect } from 'react';
-import { X, ShieldCheck, Leaf, Heart, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight } from 'lucide-react';
 import './PaidhuVisionModal.css';
 
-const WHY_PAIDHU = [
+const BUSINESSES = [
   {
-    id: 'authenticity',
-    title: 'Authenticity Guaranteed',
-    desc: 'We work directly with farmers to ensure our products are 100% authentic and of the highest quality.',
-    Icon: ShieldCheck,
+    id: 'food',
+    title: 'Food: Leading a floral food revolution',
+    desc: "Through PAIDHU ETHICAL FOODS Private Limited, we are bringing flowers from the garland to the plate. Every brand under the company is built on one idea: food products made with flowers. We aim to combine nature's variety with taste, quality and responsible practices, and to make floral foods a familiar part of daily life.",
+    url: 'https://www.paidhuethicalfoods.com/',
+    linkLabel: 'paidhuethicalfoods.com',
   },
   {
-    id: 'ethical-sourcing',
-    title: 'Ethical Sourcing',
-    desc: 'We are dedicated to ethical practices, providing you with products that are sustainably sourced and processed with care.',
-    Icon: Leaf,
+    id: 'technology',
+    title: 'Technology: Software built around your business',
+    desc: 'Through VIYARA, we develop customised software, with a special focus on FMCG manufacturers, civil contractors and builders. We understand that no two factories or project sites work alike, so we shape our solutions around how our clients actually operate, helping them gain clarity, control and efficiency.',
+    url: 'https://viyara.co.in',
+    linkLabel: 'viyara.co.in',
   },
   {
-    id: 'health-wellness',
-    title: 'Health & Wellness Focus',
-    desc: 'Our products are designed to enhance your well-being, offering natural benefits that you can trust.',
-    Icon: Heart,
+    id: 'education',
+    title: 'Education: Skills for life',
+    desc: 'Through KALIKA SPHERE, we believe children need more than marks. Our life skill programmes introduce them to practical abilities such as electrical work and plumbing, building confidence, self-reliance and respect for skilled work. We aim to prepare the next generation to adapt and thrive in a competitive world.',
+    url: 'https://kalikasphere.com/',
+    linkLabel: 'kalikasphere.com',
   },
 ];
 
@@ -55,18 +58,18 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
         {/* Obsidian & Gold Header Banner */}
         <div className="pv-modal-hero">
           <div className="pv-modal-hero-text">
-            <span className="pv-kicker">ABOUT US • THE PAIDHU VISION</span>
+            <span className="pv-kicker">ABOUT PAIDHU GROUP</span>
             <h2 id="paidhu-vision-title" className="pv-title">
-              Revolutionizing Floral-Based Foods
+              Rooted in nature. Built on skill.
             </h2>
-            <p className="pv-subtitle">A message from the Founder of Paidhu</p>
+            <p className="pv-subtitle">Blooming ideas, building futures.</p>
           </div>
 
           <button
             type="button"
             className="pv-close-btn"
             onClick={onClose}
-            aria-label="Close The Paidhu Vision"
+            aria-label="Close About Paidhu Group"
           >
             <X size={20} />
           </button>
@@ -74,85 +77,84 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
 
         {/* Scrollable Editorial Body */}
         <div className="pv-modal-body">
-          {/* Intro Split with Authentic Saffron Harvest Photo */}
+          {/* Intro Split */}
           <div className="pv-intro-grid">
             <div className="pv-intro-copy">
               <p className="pv-lead">
-                As the Founder of Paidhu, I am passionate about revolutionizing the way people
-                experience floral-based foods.
+                Paidhu Group is an emerging Indian enterprise working across food, technology and
+                education.
               </p>
               <p>
-                At Paidhu, we specialize in offering high-quality, unadulterated floral foods and
-                value-added products that celebrate nature’s finest offerings.
-              </p>
-              <p>
-                Our flagship product, <strong>Kashmiri saffron</strong>, is sourced directly from
-                trusted farmers in Kashmir, ensuring authenticity and purity in every strand.
+                We look for fresh answers to everyday needs: new ways to enjoy food, smarter ways
+                to run a business and practical ways to prepare children for life.
               </p>
             </div>
 
             <div className="pv-intro-media">
               <img
-                src="/assets/paidhu_saffron_harvest_field.jpg"
-                alt="Direct-sourced Kashmiri saffron harvest"
+                src="/assets/about_paidhu_group.jpg"
+                alt="Paidhu Group — floral foods, technology, and learning"
                 className="pv-intro-img"
               />
             </div>
           </div>
 
-          {/* Founder Journey */}
-          <div className="pv-story-block">
-            <h3 className="pv-section-heading">Our Founder’s Journey</h3>
-            <p>
-              My journey as an entrepreneur began after an unexpected turn of events during my
-              college years. Originally aspiring to a career in defense, I shifted gears following
-              an accident and found my calling in the FMCG sector.
-            </p>
-            <p>
-              After years of experience in distribution for major brands, I decided to pursue my
-              passion for authentic, ethically sourced food products.
-            </p>
-            <p>
-              At Paidhu, we are committed to educating our customers about the benefits of
-              floral-based foods and the importance of consuming products that are as close to
-              their natural state as possible.
-            </p>
-            <p>
-              Our mission is to bring nature’s taste directly to your table, with products that are
-              minimally processed and rich in natural flavors.
-            </p>
-          </div>
-
-          {/* Why Paidhu? 3-Pillar Grid */}
+          {/* Our Businesses */}
           <div className="pv-why-block">
-            <h3 className="pv-section-heading">Why Paidhu?</h3>
-            <div className="pv-why-grid">
-              {WHY_PAIDHU.map(({ id, title, desc, Icon }) => (
-                <div key={id} className="pv-why-card">
-                  <div className="pv-why-icon">
-                    <Icon size={20} strokeWidth={1.8} />
+            <h3 className="pv-section-heading">Our Businesses</h3>
+            <div className="pv-business-list">
+              {BUSINESSES.map(({ id, title, desc, url, linkLabel }) => (
+                <div key={id} className="pv-business-card">
+                  <div className="pv-business-copy">
+                    <h4 className="pv-why-title">{title}</h4>
+                    <p className="pv-why-desc">{desc}</p>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pv-business-link"
+                    >
+                      <span>{linkLabel}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
                   </div>
-                  <h4 className="pv-why-title">{title}</h4>
-                  <p className="pv-why-desc">{desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Closing CTA Strip */}
-          <div className="pv-cta-bar">
-            <p className="pv-closing-line">
-              Let’s make healthy living a delicious reality together!
+          {/* Vision & Mission */}
+          <div className="pv-vm-grid">
+            <div className="pv-story-block">
+              <h3 className="pv-section-heading">Our Vision</h3>
+              <p>
+                To be a trusted Indian group known for original ideas that enrich lives and equip
+                future generations.
+              </p>
+            </div>
+
+            <div className="pv-story-block">
+              <h3 className="pv-section-heading">Our Mission</h3>
+              <p>
+                To pioneer floral foods, deliver technology that solves real business problems and
+                make practical life skills part of every child’s growth.
+              </p>
+            </div>
+          </div>
+
+          {/* Our Values */}
+          <div className="pv-values-block">
+            <h3 className="pv-section-heading">Our Values</h3>
+            <p className="pv-values-text">
+              Integrity, innovation, quality, self-reliance and care for people and nature.
             </p>
-            <a
-              href="https://www.paidhuethicalfoods.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pv-cta-btn"
-            >
-              <span>Visit paidhuethicalfoods.com</span>
-              <ArrowUpRight size={18} strokeWidth={2.2} />
-            </a>
+          </div>
+
+          {/* Closing Strip */}
+          <div className="pv-cta-bar pv-cta-bar-center">
+            <p className="pv-closing-line">
+              Paidhu Group: Blooming ideas, building futures.
+            </p>
           </div>
         </div>
       </div>

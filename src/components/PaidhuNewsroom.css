@@ -232,14 +232,9 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
-.paidhu-nr-card-kicker {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #b8860b; /* Paidhu Imperial Gold */
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  display: block;
+.paidhu-nr-card-kicker,
+.paidhu-nr-factsbox-kicker {
+  display: none !important;
 }
 
 .paidhu-nr-card-title {

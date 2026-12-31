@@ -339,7 +339,6 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact, onO
               <ul className="paidhu-nr-footer-list">
                 <li><a href="https://www.paidhuethicalfoods.com/" target="_blank" rel="noopener noreferrer">Paidhu Ethical Foods</a></li>
                 <li><a href="https://viyara.co.in" target="_blank" rel="noopener noreferrer">Viyara</a></li>
-                <li><a href="https://www.paidhuethicalfoods.com/edible-flowers" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
                 <li><a href="https://kalikasphere.com/" target="_blank" rel="noopener noreferrer">KalikaSphere</a></li>
               </ul>
             </div>

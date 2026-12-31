@@ -98,37 +98,44 @@ export const PaidhuHomeCareers = ({ onNavigateCareers }) => {
             </div>
           </div>
 
-          {/* CARD 2: TOP-RIGHT WIDE CARD (Internships & Research) */}
+          {/* CARD 2: TOP-RIGHT WIDE CARD (KalikaSphere Skill Development) */}
           <div 
             className="paidhu-hc-card-student"
-            onClick={onNavigateCareers}
+            onClick={() => window.open('https://kalikasphere.com/', '_blank', 'noopener,noreferrer')}
             role="button"
             tabIndex={0}
-            aria-label="Explore Paidhu Research and Innovation Fellowship"
+            aria-label="Explore KalikaSphere 360° Space for Skill Development"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.open('https://kalikasphere.com/', '_blank', 'noopener,noreferrer');
+              }
+            }}
           >
             <div className="paidhu-hc-student-content">
               <div>
-                <div className="paidhu-hc-student-kicker">INTERNSHIPS &amp; RESEARCH</div>
+                <div className="paidhu-hc-student-kicker">KALIKASPHERE • 360° SKILL LAB</div>
                 <div className="paidhu-hc-student-badge-title">
                   <h4 className="paidhu-hc-student-title">
-                    Paidhu Research &amp; Innovation Fellowship
+                    A 360° Space for Skill Development
                   </h4>
                 </div>
               </div>
 
               <p className="paidhu-hc-student-desc">
-                <strong>#GrowWithPaidhu</strong> Hands-on internships in food science, sustainable botanicals, and modern product engineering alongside our lab and tech teams.
+                <strong>#KalikaSphere</strong> Hands-on workshops for ages 4–14 across our Kids Lab (sensory play, mini science &amp; creative arts) and Pro Lab (tech, coding, 3D building &amp; leadership).
               </p>
             </div>
 
             <div className="paidhu-hc-student-media">
               <img 
-                src="/assets/careers_student_challenge.png" 
-                alt="Paidhu Research and Innovation Fellow" 
+                src="/assets/kalikasphere_kids_workshop.jpg" 
+                alt="Children engaged in hands-on creative learning at KalikaSphere" 
                 className="paidhu-hc-student-img"
+                style={{ objectPosition: '62% 28%' }}
               />
-              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-create">INTERNSHIPS</span>
-              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-step">LEARN &amp; BUILD</span>
+              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-create">KIDS &amp; PRO LAB</span>
+              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-step">LEARN &amp; CREATE</span>
 
               <div className="paidhu-hc-student-arrow">
                 <ArrowRight size={18} />

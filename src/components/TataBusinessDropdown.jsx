@@ -294,7 +294,9 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
                         <span className="tata-item-name">{item.name}</span>
                         <span className="compact-arrow">↗</span>
                       </div>
-                      <span className="tata-item-category">{item.category}</span>
+                      {mode !== 'brands' && (
+                        <span className="tata-item-category">{item.category}</span>
+                      )}
                     </div>
                   </a>
                 ))}

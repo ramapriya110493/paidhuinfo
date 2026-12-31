@@ -34,7 +34,7 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
     {
       id: 3,
       kicker: 'SUSTAINABILITY CHARTER • 2028',
-      title: 'Paidhu Expands "Paidhu Farms" Farmer Network Across Western Ghats',
+      title: 'Paidhu Expands "Paidhu Farms" Farmer Network All Western Ghats',
       subtext: 'Partnering with regional agricultural stewards to cultivate safe, pesticide-free edible flowers with complete farm-to-table traceability.',
       image: '/assets/paidhu_pollachi_flower_farm.jpg',
       isExpress: false
@@ -186,7 +186,6 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
             {/* Right Text Section */}
             <div className="paidhu-hn-featured-body">
               <div className="paidhu-hn-notch" />
-              <span className="paidhu-hn-kicker-press">{currentSlide.kicker}</span>
               <h3 className="paidhu-hn-featured-title">{currentSlide.title}</h3>
               <div className="paidhu-hn-subrow">
                 <div className="paidhu-hn-goldline" />
@@ -240,12 +239,17 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
           
           {/* Card 3: Facts / Did You Know */}
           <div className="paidhu-hn-card-facts">
-            <div>
-              <span className="paidhu-hn-kicker-facts">FACTS</span>
+            <div className="paidhu-hn-facts-top">
+              <div className="paidhu-hn-facts-header">
+                <span className="paidhu-hn-kicker-facts">FACTS</span>
+                <span className="paidhu-hn-facts-counter">
+                  {String(factIndex + 1).padStart(2, '0')} / {String(factsList.length).padStart(2, '0')}
+                </span>
+              </div>
               <h3 className="paidhu-hn-facts-heading">Did you know</h3>
 
-              <div className="paidhu-hn-subrow">
-                <div className="paidhu-hn-goldline" style={{ backgroundColor: '#ffffff' }} />
+              <div className="paidhu-hn-subrow paidhu-hn-facts-body">
+                <div className="paidhu-hn-goldline" />
                 <div>
                   <p className="paidhu-hn-facts-quote">{currentFact.quote}</p>
                   <span className="paidhu-hn-facts-source">{currentFact.source}</span>
@@ -253,14 +257,24 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
               </div>
             </div>
 
-            <div className="paidhu-hn-company-bottom">
+            <div className="paidhu-hn-facts-footer">
+              <div className="paidhu-hn-facts-dots" aria-hidden="true">
+                {factsList.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`paidhu-hn-facts-dot ${idx === factIndex ? 'active' : ''}`}
+                    onClick={() => setFactIndex(idx)}
+                  />
+                ))}
+              </div>
               <button 
-                className={`paidhu-hn-cycle-btn ${isFactRotating ? 'rotating' : ''}`}
+                className={`paidhu-hn-facts-next-btn ${isFactRotating ? 'rotating' : ''}`}
                 onClick={cycleFact}
                 title="Show next fact"
                 aria-label="Cycle facts"
               >
-                <RotateCw size={24} />
+                <span>Next Fact</span>
+                <RotateCw size={15} />
               </button>
             </div>
           </div>
@@ -269,18 +283,25 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
           <div 
             className="paidhu-hn-card-shorts"
             onClick={() => setShowShortsModal(true)}
+            role="button"
+            tabIndex={0}
+            aria-label="Play Paidhu Shorts video"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setShowShortsModal(true);
+              }
+            }}
           >
             <video
               src="/assets/paidhu_shorts_floral_foods.mp4"
-              poster="/assets/indian_express_paidhu_feature.jpg"
               autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               className="paidhu-hn-shorts-bg-img"
-              style={{ objectFit: 'cover' }}
-              aria-label="Reviving Forgotten Floral Foods video preview"
+              aria-label="Paidhu Shorts video preview"
             />
 
             <div className="paidhu-hn-shorts-top">
@@ -290,18 +311,8 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
               </div>
             </div>
 
-            <div className="paidhu-hn-shorts-content">
-              <h3 className="paidhu-hn-shorts-title">Reviving Forgotten Floral Foods</h3>
-              <div className="paidhu-hn-subrow">
-                <div className="paidhu-hn-goldline" style={{ backgroundColor: '#ffffff' }} />
-                <p className="paidhu-hn-subtext" style={{ color: '#ffffff', opacity: 0.95 }}>
-                  From Chinese Ixora nectar and Ugadi neem flowers to modern probiotic petal jams and whole-blossom tisanes.
-                </p>
-              </div>
-            </div>
-
-            <div className="paidhu-hn-shorts-expand">
-              <Maximize2 size={18} />
+            <div className="paidhu-hn-shorts-expand" aria-hidden="true">
+              <Maximize2 size={16} />
             </div>
           </div>
 
@@ -503,10 +514,10 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
           ===================================================================== */}
       {showShortsModal && (
         <div className="paidhu-nr-modal-backdrop" onClick={() => setShowShortsModal(false)}>
-          <div className="paidhu-nr-modal-window" style={{ maxWidth: '760px' }} onClick={(e) => e.stopPropagation()}>
+          <div className="paidhu-nr-modal-window" style={{ maxWidth: '420px' }} onClick={(e) => e.stopPropagation()}>
             <div className="paidhu-nr-modal-header">
               <span className="paidhu-hn-kicker-shorts" style={{ color: '#b8860b' }}>
-                PAIDHU SHORTS • VIDEO FEATURE
+                PAIDHU SHORTS • REEL
               </span>
               <button 
                 onClick={() => setShowShortsModal(false)}
@@ -517,26 +528,28 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
               </button>
             </div>
 
-            <div className="paidhu-nr-modal-body" style={{ textAlign: 'center', padding: '1.5rem' }}>
+            <div className="paidhu-nr-modal-body" style={{ textAlign: 'center', padding: '1.25rem' }}>
               <div style={{
                 width: '100%',
+                maxWidth: '320px',
+                aspectRatio: '9 / 16',
                 backgroundColor: '#000000',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 overflow: 'hidden',
-                marginBottom: '1.25rem',
+                margin: '0 auto 1.25rem auto',
                 boxShadow: '0 10px 30px rgba(0, 0, 0, 0.25)'
               }}>
                 <video
                   src="/assets/paidhu_shorts_floral_foods.mp4"
-                  poster="/assets/indian_express_paidhu_feature.jpg"
                   controls
                   autoPlay
                   playsInline
                   style={{
                     display: 'block',
                     width: '100%',
-                    maxHeight: '62vh',
-                    objectFit: 'contain',
+                    height: '100%',
+                    maxHeight: '70vh',
+                    objectFit: 'cover',
                     backgroundColor: '#000000'
                   }}
                 >

@@ -426,21 +426,77 @@ function App() {
 
           <nav className="navbar-nav-links">
             <ul className="nav-menu">
-              <li onMouseEnter={() => setActiveMegaMenu('business')}>
+              <li 
+                className="nav-has-dropdown"
+                onMouseEnter={() => setActiveMegaMenu('business')}
+                onMouseLeave={() => setActiveMegaMenu(null)}
+              >
                 <a 
                   href="#business" 
                   className={activeMegaMenu === 'business' ? 'active' : ''} 
                   onClick={(e) => { 
                     e.preventDefault(); 
-                    if (currentView !== 'home') setCurrentView('home');
                     setActiveMegaMenu(activeMegaMenu === 'business' ? null : 'business'); 
                   }}
                 >
                   Business
                   <span className="gold-indicator" />
                 </a>
+
+                {activeMegaMenu === 'business' && (
+                  <div className="paidhu-brands-dropdown" role="menu" aria-label="Business">
+                    <a
+                      href="https://www.paidhuethicalfoods.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>Paidhu Ethical Foods</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://viyara.co.in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>Viyara</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://www.paidhuethicalfoods.com/edible-flowers"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>The Edible Flower Co.</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://kalikasphere.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>KalikaSphere</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                  </div>
+                )}
               </li>
-              <li onMouseEnter={() => setActiveMegaMenu('brands')}>
+              <li 
+                className="nav-has-dropdown"
+                onMouseEnter={() => setActiveMegaMenu('brands')}
+                onMouseLeave={() => setActiveMegaMenu(null)}
+              >
                 <a 
                   href="#ecosystem" 
                   className={activeMegaMenu === 'brands' ? 'active' : ''} 
@@ -455,6 +511,44 @@ function App() {
                   Our Brands
                   <span className="gold-indicator" />
                 </a>
+
+                {activeMegaMenu === 'brands' && (
+                  <div className="paidhu-brands-dropdown" role="menu" aria-label="Our Brands">
+                    <a
+                      href="https://floffi.in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>Floffi</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://www.paidhuethicalfoods.com/edible-flowers"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>The Edible Flower Co.</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://paidhusaffron.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="paidhu-brands-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setActiveMegaMenu(null)}
+                    >
+                      <span>Paidhu Saffron</span>
+                      <span className="paidhu-brands-dropdown-arrow">↗</span>
+                    </a>
+                  </div>
+                )}
               </li>
               <li onMouseEnter={() => setActiveMegaMenu(null)}>
                 <a 
@@ -470,7 +564,7 @@ function App() {
                   <span className="gold-indicator" />
                 </a>
               </li>
-              <li onMouseEnter={() => setActiveMegaMenu('news')}>
+              <li onMouseEnter={() => setActiveMegaMenu(null)}>
                 <a 
                   href="#newsroom" 
                   className={currentView === 'newsroom' ? 'active' : ''} 
@@ -506,18 +600,6 @@ function App() {
           </nav>
 
           <div className="navbar-actions">
-            <button 
-              className="action-icon-btn hide-on-mobile" 
-              title="Contact Paidhu" 
-              aria-label="Contact"
-              onClick={() => setShowContactModal(true)}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </button>
-
             <button 
               className="action-icon-btn" 
               title="Search brands or stories" 
@@ -639,7 +721,7 @@ function App() {
         </div>
 
         {/* Tata.com-Inspired Mega Menu Dropdowns (Business, Brands, Newsroom) */}
-        {(activeMegaMenu === 'business' || activeMegaMenu === 'ventures' || activeMegaMenu === 'brands' || activeMegaMenu === 'news') && (
+        {activeMegaMenu === 'ventures' && (
           <TataBusinessDropdown 
             mode={activeMegaMenu}
             onClose={() => setActiveMegaMenu(null)}
@@ -789,7 +871,7 @@ function App() {
       </header>
 
       {/* Mega Menu Cinema Backdrop Scrim (Prevents ghosting / background bleed) */}
-      {activeMegaMenu && (
+      {activeMegaMenu && activeMegaMenu !== 'brands' && activeMegaMenu !== 'business' && (
         <div 
           className="paidhu-mega-backdrop-scrim" 
           onClick={() => setActiveMegaMenu(null)}
@@ -919,26 +1001,6 @@ function App() {
           </div>
         )}
 
-        {/* Right Vertical Navigation Rail */}
-        <div className="hero-vertical-navigation">
-          <div className="vertical-nav-track">
-            {rightTabs.map((tab, idx) => {
-              const isSelected = currentSlide === idx;
-              return (
-                <button
-                  key={tab.id}
-                  className={`vertical-nav-tab ${isSelected ? 'active' : ''}`}
-                  onClick={() => handleSlideChange(idx)}
-                  title={tab.label}
-                >
-                  <span className="tab-text">{tab.label}</span>
-                  <span className="tab-pill" />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Bottom Pagination & Progress Dock (Tata-grade Responsive Architecture) */}
         <div className="hero-pagination-dock">
           {/* Centered Progress Tracks (Prominent centered row on mobile; inline on desktop) */}
@@ -1064,7 +1126,6 @@ function App() {
               <ul className="paidhu-nr-footer-list">
                 <li><a href="https://www.paidhuethicalfoods.com/" target="_blank" rel="noopener noreferrer">Paidhu Ethical Foods</a></li>
                 <li><a href="https://viyara.co.in" target="_blank" rel="noopener noreferrer">Viyara</a></li>
-                <li><a href="https://www.paidhuethicalfoods.com/edible-flowers" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
                 <li><a href="https://kalikasphere.com/" target="_blank" rel="noopener noreferrer">KalikaSphere</a></li>
               </ul>
             </div>
