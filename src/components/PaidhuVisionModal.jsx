@@ -78,7 +78,7 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
 
         {/* Scrollable Editorial Body */}
         <div className="pv-modal-body">
-          {/* Intro Split */}
+          {/* Intro */}
           <div className="pv-intro-grid">
             <div className="pv-intro-copy">
               <h3 className="pv-section-heading">About Paidhu Group</h3>
@@ -90,32 +90,6 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
                 We look for fresh answers to everyday needs: new ways to enjoy food, smarter ways
                 to run a business and practical ways to prepare children for life.
               </p>
-            </div>
-
-            <div className="pv-intro-media pv-intro-collage">
-              <div className="pv-collage-tile pv-collage-wide">
-                <img
-                  src="/assets/paidhu_pollachi_flower_farm.jpg"
-                  alt="Paidhu Ethical Foods — marigold flower farm"
-                  className="pv-intro-img"
-                />
-              </div>
-              <div className="pv-collage-tile">
-                <img
-                  src="/assets/viyara_tech_showcase.jpg"
-                  alt="VIYARA — custom enterprise software development"
-                  className="pv-intro-img"
-                  style={{ objectPosition: '75% center' }}
-                />
-              </div>
-              <div className="pv-collage-tile">
-                <img
-                  src="/assets/kalikasphere_kids_workshop.jpg"
-                  alt="KalikaSphere — practical life skills for children"
-                  className="pv-intro-img"
-                  style={{ objectPosition: '62% 25%' }}
-                />
-              </div>
             </div>
           </div>
 

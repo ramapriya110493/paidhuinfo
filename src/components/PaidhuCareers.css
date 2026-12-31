@@ -441,7 +441,7 @@
   font-size: 1.3rem;
   font-weight: 700;
   color: #1a1a1a;
-  margin: 0 0 0.5rem 0;
+  margin: 0;
 }
 
 .paidhu-cr-job-desc {
@@ -453,8 +453,8 @@
 }
 
 .paidhu-cr-job-btn {
-  background: linear-gradient(135deg, #f7ba5a 0%, #d4af37 50%, #b8860b 100%);
-  color: #0a0a0a;
+  background: #0a0a0a;
+  color: #ffffff;
   font-size: 0.88rem;
   font-weight: 700;
   border: none;
@@ -462,13 +462,24 @@
   padding: 0.75rem 1.6rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .paidhu-cr-job-btn:hover {
-  filter: brightness(1.08);
+  background: #222226;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.paidhu-cr-job-btn-light {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.paidhu-cr-job-btn-light:hover {
+  background: #f1f5f9;
+  color: #0a0a0a;
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
 }
 
 /* --------------------------------------------------------------------------

@@ -222,24 +222,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact, onO
             {filteredJobs.map((job) => (
               <div key={job.id} className="paidhu-cr-job-card">
                 <div className="paidhu-cr-job-main">
-                  <div className="paidhu-cr-job-meta-row">
-                    <span className="paidhu-cr-badge-dept">{job.department}</span>
-                    <span className="paidhu-cr-badge-exp">
-                      <Award size={13} /> {job.experience}
-                    </span>
-                    <span className="paidhu-cr-meta-item">
-                      <Briefcase size={14} /> {job.brand}
-                    </span>
-                    <span className="paidhu-cr-meta-item">
-                      <MapPin size={14} /> {job.location}
-                    </span>
-                    <span className="paidhu-cr-meta-item">
-                      <Clock size={14} /> {job.type}
-                    </span>
-                  </div>
-
                   <h3 className="paidhu-cr-job-title">{job.title}</h3>
-                  <p className="paidhu-cr-job-desc">{job.description}</p>
                 </div>
 
                 <button 
@@ -305,7 +288,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact, onO
 
             <button
               type="button"
-              className="paidhu-cr-job-btn"
+              className="paidhu-cr-job-btn paidhu-cr-job-btn-light"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}
               onClick={() =>
                 setSelectedJob({
@@ -491,6 +474,72 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact, onO
                 </div>
               ) : (
                 <form onSubmit={handleApplicationSubmit}>
+                  {selectedJob.description && (
+                    <div
+                      style={{
+                        marginBottom: '1.35rem',
+                        padding: '1.1rem 1.2rem',
+                        borderRadius: '8px',
+                        backgroundColor: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          gap: '0.5rem 1rem',
+                          marginBottom: '0.7rem',
+                          fontSize: '0.8rem',
+                          color: '#475569',
+                        }}
+                      >
+                        {selectedJob.experience && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 600, color: '#0f172a' }}>
+                            <Award size={13} /> {selectedJob.experience}
+                          </span>
+                        )}
+                        {selectedJob.brand && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                            <Briefcase size={13} /> {selectedJob.brand}
+                          </span>
+                        )}
+                        {selectedJob.location && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                            <MapPin size={13} /> {selectedJob.location}
+                          </span>
+                        )}
+                        {selectedJob.type && (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                            <Clock size={13} /> {selectedJob.type}
+                          </span>
+                        )}
+                      </div>
+                      <h4
+                        style={{
+                          margin: '0 0 0.4rem',
+                          fontSize: '0.85rem',
+                          fontWeight: 700,
+                          letterSpacing: '0.04em',
+                          textTransform: 'uppercase',
+                          color: '#0f172a',
+                        }}
+                      >
+                        Job Description
+                      </h4>
+                      <p
+                        style={{
+                          margin: 0,
+                          fontSize: '0.9rem',
+                          lineHeight: 1.6,
+                          color: '#334155',
+                        }}
+                      >
+                        {selectedJob.description}
+                      </p>
+                    </div>
+                  )}
+
                   <div className="paidhu-cr-form-group">
                     <label className="paidhu-cr-form-label">Full Name *</label>
                     <input 
