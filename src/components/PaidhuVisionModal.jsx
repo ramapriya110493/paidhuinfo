@@ -5,7 +5,7 @@ import './PaidhuVisionModal.css';
 const BUSINESSES = [
   {
     id: 'food',
-    title: 'Food: Leading a floral food revolution',
+    title: 'Food: Leading a Floral Food Revolution',
     desc: "Through PAIDHU ETHICAL FOODS Private Limited, we are bringing flowers from the garland to the plate. Every brand under the company is built on one idea: food products made with flowers. We aim to combine nature's variety with taste, quality and responsible practices, and to make floral foods a familiar part of daily life.",
     url: 'https://www.paidhuethicalfoods.com/',
     linkLabel: 'paidhuethicalfoods.com',
@@ -13,7 +13,7 @@ const BUSINESSES = [
   },
   {
     id: 'technology',
-    title: 'Technology: Software built around your business',
+    title: 'Technology: Software Built Around Your Business',
     desc: 'Through VIYARA, we develop customised software, with a special focus on FMCG manufacturers, civil contractors and builders. We understand that no two factories or project sites work alike, so we shape our solutions around how our clients actually operate, helping them gain clarity, control and efficiency.',
     url: 'https://viyara.co.in',
     linkLabel: 'viyara.co.in',
@@ -21,7 +21,7 @@ const BUSINESSES = [
   },
   {
     id: 'education',
-    title: 'Education: Skills for life',
+    title: 'Education: Skills for Life',
     desc: 'Through KALIKA SPHERE, we believe children need more than marks. Our life skill programmes introduce them to practical abilities such as electrical work and plumbing, building confidence, self-reliance and respect for skilled work. We aim to prepare the next generation to adapt and thrive in a competitive world.',
     url: 'https://kalikasphere.com/',
     linkLabel: 'kalikasphere.com',
@@ -83,12 +83,12 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
             <div className="pv-intro-copy">
               <h3 className="pv-section-heading">About Paidhu Group</h3>
               <p className="pv-lead">
-                Paidhu Group is an emerging Indian enterprise working across food, technology and
-                education.
+                Paidhu Group is an emerging Indian enterprise working across Food, Technology and
+                Education.
               </p>
               <p>
-                We look for fresh answers to everyday needs: new ways to enjoy food, smarter ways
-                to run a business and practical ways to prepare children for life.
+                We look for fresh answers to everyday needs: new ways to enjoy Food, smarter ways
+                to run a Business and practical ways to prepare Children for Life.
               </p>
             </div>
           </div>
@@ -131,8 +131,8 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
             <div className="pv-story-block">
               <h3 className="pv-section-heading">Our Mission</h3>
               <p>
-                To pioneer floral foods, deliver technology that solves real business problems and
-                make practical life skills part of every child’s growth.
+                To pioneer Floral Foods, deliver Technology that solves real Business problems and
+                make Practical Life Skills part of every child’s growth.
               </p>
             </div>
           </div>
@@ -141,7 +141,7 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
           <div className="pv-values-block">
             <h3 className="pv-section-heading">Our Values</h3>
             <p className="pv-values-text">
-              Integrity, innovation, quality, self-reliance and care for people and nature.
+              Integrity, Innovation, Quality, Self-Reliance and Care for People and Nature.
             </p>
           </div>
 
