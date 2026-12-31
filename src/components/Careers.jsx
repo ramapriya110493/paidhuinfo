@@ -184,42 +184,11 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact, onO
           <div className="paidhu-cr-openings-top">
             <span className="paidhu-cr-tag-label">CAREER OPPORTUNITIES</span>
             <h2 className="paidhu-cr-openings-heading">Shape the Future of Ethical Foods & Tech</h2>
-            <p className="paidhu-cr-openings-subtext">
-              Join our family of innovators, agronomists, and technologists dedicated to building wholesome, transparent, and regenerative food ecosystems.
-            </p>
-
-            {/* Filter Tabs */}
-            <div className="paidhu-cr-filter-tabs">
-              <button 
-                className={`paidhu-cr-filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
-                onClick={() => setActiveFilter('all')}
-              >
-                All Openings ({jobListings.length})
-              </button>
-              <button 
-                className={`paidhu-cr-filter-btn ${activeFilter === 'ecommerce' ? 'active' : ''}`}
-                onClick={() => setActiveFilter('ecommerce')}
-              >
-                E-Commerce & Digital
-              </button>
-              <button 
-                className={`paidhu-cr-filter-btn ${activeFilter === 'marketing' ? 'active' : ''}`}
-                onClick={() => setActiveFilter('marketing')}
-              >
-                Social Media & Marketing
-              </button>
-              <button 
-                className={`paidhu-cr-filter-btn ${activeFilter === 'sales' ? 'active' : ''}`}
-                onClick={() => setActiveFilter('sales')}
-              >
-                Business Development
-              </button>
-            </div>
           </div>
 
           {/* Job Listings */}
           <div className="paidhu-cr-jobs-list">
-            {filteredJobs.map((job) => (
+            {jobListings.map((job) => (
               <div key={job.id} className="paidhu-cr-job-card">
                 <div className="paidhu-cr-job-main">
                   <h3 className="paidhu-cr-job-title">{job.title}</h3>

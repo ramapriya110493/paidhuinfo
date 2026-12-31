@@ -91,6 +91,15 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
                 to run a Business and practical ways to prepare Children for Life.
               </p>
             </div>
+
+            <div className="pv-intro-media">
+              <img
+                src="/assets/paidhu_founder.jpg"
+                alt="Founder of Paidhu Group — Ragapriya Karunakaran"
+                className="pv-intro-img"
+                style={{ objectPosition: '56% 18%' }}
+              />
+            </div>
           </div>
 
           {/* Our Businesses */}
