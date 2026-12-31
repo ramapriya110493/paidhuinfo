@@ -33,10 +33,10 @@
   position: relative;
   background: linear-gradient(135deg, #090b10 0%, #151b26 100%);
   color: #ffffff;
-  padding: 2rem 2.2rem 1.8rem;
+  padding: 1.5rem 2.2rem;
   border-bottom: 2px solid #c5a853;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
 }
@@ -89,18 +89,18 @@
 }
 
 .pv-modal-body {
-  padding: 2rem 2.2rem 2.2rem;
+  padding: 1.65rem 2.2rem 2rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.8rem;
+  gap: 1.6rem;
 }
 
 .pv-intro-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 1.75rem;
-  align-items: center;
+  align-items: start;
 }
 
 .pv-intro-copy p,
@@ -131,11 +131,37 @@
   aspect-ratio: 4 / 3;
 }
 
+.pv-intro-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.05fr 1fr;
+  gap: 6px;
+  background: #ffffff;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.pv-collage-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.pv-collage-wide {
+  grid-column: 1 / 3;
+}
+
 .pv-intro-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.pv-collage-tile:hover .pv-intro-img {
+  transform: scale(1.04);
 }
 
 .pv-story-block {

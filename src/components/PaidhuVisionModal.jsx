@@ -9,6 +9,7 @@ const BUSINESSES = [
     desc: "Through PAIDHU ETHICAL FOODS Private Limited, we are bringing flowers from the garland to the plate. Every brand under the company is built on one idea: food products made with flowers. We aim to combine nature's variety with taste, quality and responsible practices, and to make floral foods a familiar part of daily life.",
     url: 'https://www.paidhuethicalfoods.com/',
     linkLabel: 'paidhuethicalfoods.com',
+    linkColor: '#662654',
   },
   {
     id: 'technology',
@@ -16,6 +17,7 @@ const BUSINESSES = [
     desc: 'Through VIYARA, we develop customised software, with a special focus on FMCG manufacturers, civil contractors and builders. We understand that no two factories or project sites work alike, so we shape our solutions around how our clients actually operate, helping them gain clarity, control and efficiency.',
     url: 'https://viyara.co.in',
     linkLabel: 'viyara.co.in',
+    linkColor: '#0c2340',
   },
   {
     id: 'education',
@@ -23,6 +25,7 @@ const BUSINESSES = [
     desc: 'Through KALIKA SPHERE, we believe children need more than marks. Our life skill programmes introduce them to practical abilities such as electrical work and plumbing, building confidence, self-reliance and respect for skilled work. We aim to prepare the next generation to adapt and thrive in a competitive world.',
     url: 'https://kalikasphere.com/',
     linkLabel: 'kalikasphere.com',
+    linkColor: '#c62828',
   },
 ];
 
@@ -58,11 +61,9 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
         {/* Obsidian & Gold Header Banner */}
         <div className="pv-modal-hero">
           <div className="pv-modal-hero-text">
-            <span className="pv-kicker">ABOUT PAIDHU GROUP</span>
             <h2 id="paidhu-vision-title" className="pv-title">
-              Rooted in nature. Built on skill.
+              ABOUT US
             </h2>
-            <p className="pv-subtitle">Blooming ideas, building futures.</p>
           </div>
 
           <button
@@ -80,6 +81,7 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
           {/* Intro Split */}
           <div className="pv-intro-grid">
             <div className="pv-intro-copy">
+              <h3 className="pv-section-heading">About Paidhu Group</h3>
               <p className="pv-lead">
                 Paidhu Group is an emerging Indian enterprise working across food, technology and
                 education.
@@ -90,12 +92,30 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
               </p>
             </div>
 
-            <div className="pv-intro-media">
-              <img
-                src="/assets/about_paidhu_group.jpg"
-                alt="Paidhu Group — floral foods, technology, and learning"
-                className="pv-intro-img"
-              />
+            <div className="pv-intro-media pv-intro-collage">
+              <div className="pv-collage-tile pv-collage-wide">
+                <img
+                  src="/assets/paidhu_pollachi_flower_farm.jpg"
+                  alt="Paidhu Ethical Foods — marigold flower farm"
+                  className="pv-intro-img"
+                />
+              </div>
+              <div className="pv-collage-tile">
+                <img
+                  src="/assets/viyara_tech_showcase.jpg"
+                  alt="VIYARA — custom enterprise software development"
+                  className="pv-intro-img"
+                  style={{ objectPosition: '75% center' }}
+                />
+              </div>
+              <div className="pv-collage-tile">
+                <img
+                  src="/assets/kalikasphere_kids_workshop.jpg"
+                  alt="KalikaSphere — practical life skills for children"
+                  className="pv-intro-img"
+                  style={{ objectPosition: '62% 25%' }}
+                />
+              </div>
             </div>
           </div>
 
@@ -103,7 +123,7 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
           <div className="pv-why-block">
             <h3 className="pv-section-heading">Our Businesses</h3>
             <div className="pv-business-list">
-              {BUSINESSES.map(({ id, title, desc, url, linkLabel }) => (
+              {BUSINESSES.map(({ id, title, desc, url, linkLabel, linkColor }) => (
                 <div key={id} className="pv-business-card">
                   <div className="pv-business-copy">
                     <h4 className="pv-why-title">{title}</h4>
@@ -113,6 +133,7 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="pv-business-link"
+                      style={{ color: linkColor }}
                     >
                       <span>{linkLabel}</span>
                       <ArrowUpRight size={14} />
@@ -153,7 +174,7 @@ export const PaidhuVisionModal = ({ isOpen, onClose }) => {
           {/* Closing Strip */}
           <div className="pv-cta-bar pv-cta-bar-center">
             <p className="pv-closing-line">
-              Paidhu Group: Blooming ideas, building futures.
+              Blooming Ideas, Building Futures - Paidhu Group
             </p>
           </div>
         </div>
