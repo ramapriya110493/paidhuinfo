@@ -359,9 +359,25 @@
   justify-content: space-between;
   padding: 2.5rem 2.2rem 2rem;
   cursor: pointer;
-  background: linear-gradient(135deg, #e66020 0%, #d83d6a 50%, #7c2250 100%);
+  background: #0a0a0a;
   color: #ffffff;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.paidhu-hn-card-shorts::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.38) 44%,
+      rgba(0, 0, 0, 0.08) 72%,
+      rgba(0, 0, 0, 0.34) 100%
+    );
 }
 
 .paidhu-hn-card-shorts:hover {
@@ -372,18 +388,20 @@
 .paidhu-hn-shorts-bg-img {
   position: absolute;
   top: 0;
-  right: 0;
-  width: 60%;
+  left: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.55;
-  mix-blend-mode: luminosity;
-  transition: opacity 0.3s ease, transform 0.5s ease;
+  object-position: center 22%;
+  opacity: 1;
+  mix-blend-mode: normal;
+  z-index: 0;
+  transition: transform 0.5s ease;
   pointer-events: none;
 }
 
 .paidhu-hn-card-shorts:hover .paidhu-hn-shorts-bg-img {
-  opacity: 0.7;
+  opacity: 1;
   transform: scale(1.04);
 }
 

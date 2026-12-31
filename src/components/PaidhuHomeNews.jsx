@@ -34,7 +34,7 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
     {
       id: 3,
       kicker: 'SUSTAINABILITY CHARTER • 2028',
-      title: 'Paidhu Expands "Just B Happy" Farmer Network Across Western Ghats',
+      title: 'Paidhu Expands "Paidhu Farms" Farmer Network Across Western Ghats',
       subtext: 'Partnering with regional agricultural stewards to cultivate safe, pesticide-free edible flowers with complete farm-to-table traceability.',
       image: '/assets/paidhu_pollachi_flower_farm.jpg',
       isExpress: false
@@ -101,7 +101,7 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
       source: 'Pampore Botanical Labs'
     },
     {
-      quote: "Paidhu's 'Just B Happy' initiative in Pollachi educates farmers on safe edible flower cultivation with 100% pesticide-free buy-back guarantees.",
+      quote: "Paidhu's 'Paidhu Farms' initiative in Pollachi educates farmers on safe edible flower cultivation with 100% pesticide-free buy-back guarantees.",
       source: 'Regenerative Farmer Charter'
     },
     {
@@ -270,10 +270,17 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
             className="paidhu-hn-card-shorts"
             onClick={() => setShowShortsModal(true)}
           >
-            <img 
-              src="/assets/indian_express_paidhu_feature.jpg" 
-              alt="Paidhu Floral Gastronomy" 
+            <video
+              src="/assets/paidhu_shorts_floral_foods.mp4"
+              poster="/assets/indian_express_paidhu_feature.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
               className="paidhu-hn-shorts-bg-img"
+              style={{ objectFit: 'cover' }}
+              aria-label="Reviving Forgotten Floral Foods video preview"
             />
 
             <div className="paidhu-hn-shorts-top">
@@ -496,7 +503,7 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
           ===================================================================== */}
       {showShortsModal && (
         <div className="paidhu-nr-modal-backdrop" onClick={() => setShowShortsModal(false)}>
-          <div className="paidhu-nr-modal-window" style={{ maxWidth: '680px' }} onClick={(e) => e.stopPropagation()}>
+          <div className="paidhu-nr-modal-window" style={{ maxWidth: '760px' }} onClick={(e) => e.stopPropagation()}>
             <div className="paidhu-nr-modal-header">
               <span className="paidhu-hn-kicker-shorts" style={{ color: '#b8860b' }}>
                 PAIDHU SHORTS • VIDEO FEATURE
@@ -510,31 +517,46 @@ export const PaidhuHomeNews = ({ onNavigateNewsroom, onOpenContact }) => {
               </button>
             </div>
 
-            <div className="paidhu-nr-modal-body" style={{ textAlign: 'center', padding: '2.5rem 2rem' }}>
+            <div className="paidhu-nr-modal-body" style={{ textAlign: 'center', padding: '1.5rem' }}>
               <div style={{
-                width: '72px',
-                height: '72px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #f7ba5a, #d4af37)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 1.5rem auto',
-                boxShadow: '0 8px 24px rgba(212, 175, 55, 0.35)'
+                width: '100%',
+                backgroundColor: '#000000',
+                borderRadius: '8px',
+                overflow: 'hidden',
+                marginBottom: '1.25rem',
+                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.25)'
               }}>
-                <Play size={32} fill="#0a0a0a" color="#0a0a0a" style={{ marginLeft: '4px' }} />
+                <video
+                  src="/assets/paidhu_shorts_floral_foods.mp4"
+                  poster="/assets/indian_express_paidhu_feature.jpg"
+                  controls
+                  autoPlay
+                  playsInline
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    maxHeight: '62vh',
+                    objectFit: 'contain',
+                    backgroundColor: '#000000'
+                  }}
+                >
+                  Your browser does not support HTML5 video playback.
+                </video>
               </div>
 
-              <h3 style={{ fontSize: '1.6rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '0.75rem' }}>
+              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '0.5rem' }}>
                 Reviving Forgotten Floral Foods
               </h3>
-              <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: '520px', margin: '0 auto 1.5rem auto' }}>
+              <p style={{ color: '#64748b', fontSize: '0.92rem', lineHeight: 1.55, maxWidth: '540px', margin: '0 auto 1.25rem auto' }}>
                 Watch founder Ragapriya Karunakaran share the inspiring journey from aerospace engineering to building Paidhu's ethical floral food revolution.
               </p>
 
               <button 
                 className="paidhu-cr-job-btn"
-                onClick={() => setShowExpressModal(true)}
+                onClick={() => {
+                  setShowShortsModal(false);
+                  setShowExpressModal(true);
+                }}
               >
                 Read Full Newspaper Article →
               </button>

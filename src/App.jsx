@@ -5,11 +5,13 @@ import { PaidhuHomeNews } from './components/PaidhuHomeNews';
 import { PaidhuHomeCareers } from './components/PaidhuHomeCareers';
 import { PaidhuHomeBrands } from './components/PaidhuHomeBrands';
 import { TataBusinessDropdown } from './components/TataBusinessDropdown';
+import { PaidhuVisionModal } from './components/PaidhuVisionModal';
+import { sendToPaidhuEmail } from './utils/sendToPaidhuEmail';
 
 function App() {
   const [brands, setBrands] = useState([]);
   const [scrolled, setScrolled] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [formStatus, setFormStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [expandedBrands, setExpandedBrands] = useState({});
@@ -22,6 +24,7 @@ function App() {
 
   // Mega Menu Hover State
   const [activeMegaMenu, setActiveMegaMenu] = useState(null);
+  const [showVisionModal, setShowVisionModal] = useState(false);
   
   // Page View Routing (home vs newsroom vs careers - Tata.com Style)
   const [currentView, setCurrentView] = useState(() => {
@@ -293,21 +296,12 @@ function App() {
             logo: '/assets/viyara_logo.png'
           },
           {
-            id: 'bloomcookies',
-            name: 'Bloom Cookies',
-            category: 'food',
-            tagline: 'Artisanal Edible Flower Confections',
-            description: "Baked with pure clarified butter and real organic edible flower petals, delivering pure crisp indulgence with zero hydrogenated fats or synthetic preservatives.",
-            url: 'https://paidhuethicalfoods.com',
-            logo: '/assets/paidhu_official_logo.png'
-          },
-          {
             id: 'edibleflowerco',
             name: 'The Edible Flower Co.',
             category: 'food',
             tagline: '100% Natural Edible Flower Foods',
             description: "Premium edible flower-based foods crafted with natural botanicals, pure petals, and traditional wisdom, bringing wellness and floral purity to everyday life.",
-            url: 'https://paidhuethicalfoods.com',
+            url: 'https://www.paidhuethicalfoods.com/edible-flowers',
             logo: '/assets/paidhu_official_logo.png'
           }
         ]);
@@ -366,25 +360,21 @@ function App() {
     setSubmitting(true);
     setFormStatus(null);
     try {
-      const contactUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-        ? 'http://localhost:5001/api/contact'
-        : '/api/contact';
-      const response = await fetch(contactUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+      await sendToPaidhuEmail(`New Paidhu Enquiry from ${formData.name}`, {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+        source: 'Write to Us Form',
       });
-      const data = await response.json();
-      if (response.ok) {
-        setFormStatus({ type: 'success', text: data.message });
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        setFormStatus({ type: 'error', text: data.error || 'Something went wrong.' });
-      }
+      setFormStatus({ type: 'success', text: 'Thank you! Your message has been sent to info@paidhu.com.' });
+      setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (err) {
-      console.error("Submit error:", err);
-      setFormStatus({ type: 'error', text: 'Thank you! Your message has been received.' });
-      setFormData({ name: '', email: '', message: '' });
+      console.error('Submit error:', err);
+      setFormStatus({
+        type: 'error',
+        text: 'Could not send right now. Please email us directly at info@paidhu.com.',
+      });
     } finally {
       setSubmitting(false);
     }
@@ -466,14 +456,14 @@ function App() {
                   <span className="gold-indicator" />
                 </a>
               </li>
-              <li onMouseEnter={() => setActiveMegaMenu('about')}>
+              <li onMouseEnter={() => setActiveMegaMenu(null)}>
                 <a 
                   href="#about" 
-                  className={activeMegaMenu === 'about' ? 'active' : ''} 
+                  className={showVisionModal ? 'active' : ''} 
                   onClick={(e) => { 
                     e.preventDefault(); 
-                    if (currentView !== 'home') setCurrentView('home');
-                    setActiveMegaMenu(activeMegaMenu === 'about' ? null : 'about'); 
+                    setActiveMegaMenu(null);
+                    setShowVisionModal(true);
                   }}
                 >
                   About Us
@@ -516,20 +506,6 @@ function App() {
           </nav>
 
           <div className="navbar-actions">
-            {/* Global Language Selector (Tata.com Style) */}
-            <button 
-              className="action-icon-btn hide-on-mobile" 
-              title="Global / Region" 
-              aria-label="Language selector"
-              onClick={() => setShowContactModal(true)}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </button>
-
             <button 
               className="action-icon-btn hide-on-mobile" 
               title="Contact Paidhu" 
@@ -647,7 +623,7 @@ function App() {
               className="mobile-link"
               onClick={(e) => { 
                 e.preventDefault(); 
-                scrollToSection('about'); 
+                setShowVisionModal(true);
                 setMobileMenuOpen(false); 
               }}
             >
@@ -662,14 +638,17 @@ function App() {
           </div>
         </div>
 
-        {/* Tata.com-Inspired Mega Menu Dropdowns (Business, Brands, About Us, Newsroom) */}
-        {(activeMegaMenu === 'business' || activeMegaMenu === 'ventures' || activeMegaMenu === 'brands' || activeMegaMenu === 'about' || activeMegaMenu === 'news') && (
+        {/* Tata.com-Inspired Mega Menu Dropdowns (Business, Brands, Newsroom) */}
+        {(activeMegaMenu === 'business' || activeMegaMenu === 'ventures' || activeMegaMenu === 'brands' || activeMegaMenu === 'news') && (
           <TataBusinessDropdown 
             mode={activeMegaMenu}
             onClose={() => setActiveMegaMenu(null)}
+            onOpenVision={() => setShowVisionModal(true)}
             onNavigateSection={(sec) => {
               setActiveMegaMenu(null);
-              if (sec === 'newsroom') {
+              if (sec === 'vision') {
+                setShowVisionModal(true);
+              } else if (sec === 'newsroom') {
                 setCurrentView('newsroom');
                 window.location.hash = 'newsroom';
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -822,6 +801,7 @@ function App() {
       {currentView === 'newsroom' ? (
         <main className="newsroom-page-view pt-[76px]">
           <Newsroom 
+            onOpenVision={() => setShowVisionModal(true)}
             onNavigateHome={() => {
               setCurrentView('home');
               window.location.hash = 'home';
@@ -835,6 +815,7 @@ function App() {
       ) : currentView === 'careers' ? (
         <main className="careers-page-view pt-[76px]">
           <Careers 
+            onOpenVision={() => setShowVisionModal(true)}
             onNavigateHome={() => {
               setCurrentView('home');
               window.location.hash = 'home';
@@ -856,7 +837,7 @@ function App() {
         {heroSlides.map((slide, index) => (
           <div 
             key={slide.id}
-            className={`hero-slide-layer ${index === currentSlide ? 'active' : ''}`}
+            className={`hero-slide-layer slide-${slide.id} ${index === currentSlide ? 'active' : ''}`}
             style={{ 
               '--desktop-bg': `url(${slide.bgImage})`,
               '--mobile-bg': `url(${slide.mobileBgImage || slide.bgImage})`
@@ -1081,10 +1062,10 @@ function App() {
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">Businesses</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="https://floffi.in" target="_blank" rel="noopener noreferrer">Floffi</a></li>
+                <li><a href="https://www.paidhuethicalfoods.com/" target="_blank" rel="noopener noreferrer">Paidhu Ethical Foods</a></li>
                 <li><a href="https://viyara.co.in" target="_blank" rel="noopener noreferrer">Viyara</a></li>
-                <li><a href="https://paidhuethicalfoods.com" target="_blank" rel="noopener noreferrer">Bloom Cookies</a></li>
-                <li><a href="https://paidhuethicalfoods.com" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
+                <li><a href="https://www.paidhuethicalfoods.com/edible-flowers" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
+                <li><a href="https://kalikasphere.com/" target="_blank" rel="noopener noreferrer">KalikaSphere</a></li>
               </ul>
             </div>
 
@@ -1092,8 +1073,8 @@ function App() {
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">Community</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="#newsroom" onClick={() => { setCurrentView('newsroom'); window.location.hash = 'newsroom'; }}>Just B Happy Farm</a></li>
-                <li><a href="#newsroom" onClick={() => { setCurrentView('newsroom'); window.location.hash = 'newsroom'; }}>Family Tales</a></li>
+                <li><a href="https://chat.whatsapp.com/H1ECUmlOhe1IVuf2X9F9lE" target="_blank" rel="noopener noreferrer">Paidhu Farms</a></li>
+                <li><a href="https://chat.whatsapp.com/H1ECUmlOhe1IVuf2X9F9lE" target="_blank" rel="noopener noreferrer">Family Tales</a></li>
               </ul>
             </div>
 
@@ -1101,7 +1082,7 @@ function App() {
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">About Us</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="#home" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>The Paidhu Vision</a></li>
+                <li><a href="#vision" onClick={(e) => { e.preventDefault(); setShowVisionModal(true); }}>The Paidhu Vision</a></li>
               </ul>
             </div>
 
@@ -1112,7 +1093,22 @@ function App() {
                 Subscribe to receive verified Paidhu press releases, brand updates, and corporate dispatches.
               </p>
 
-              <form onSubmit={(e) => { e.preventDefault(); alert('Thank you for subscribing to Paidhu Newsroom dispatches.'); }} className="paidhu-nr-newsletter-form">
+              <form onSubmit={async (e) => {
+                e.preventDefault();
+                const input = e.currentTarget.querySelector('input[type="email"]');
+                const email = input ? input.value.trim() : '';
+                if (!email) return;
+                try {
+                  await sendToPaidhuEmail('New Newsletter Subscription (Home)', {
+                    email,
+                    source: 'Home Footer Newsletter',
+                  });
+                  alert('Thank you! You are subscribed to Paidhu updates.');
+                  e.currentTarget.reset();
+                } catch {
+                  alert('Could not subscribe right now. Please email info@paidhu.com.');
+                }
+              }} className="paidhu-nr-newsletter-form">
                 <input 
                   type="email" 
                   placeholder="Enter your corporate email" 
@@ -1128,7 +1124,7 @@ function App() {
 
               <div className="paidhu-nr-social-row">
                 <a 
-                  href="https://instagram.com" 
+                  href="https://www.instagram.com/paidhu_ethicalfoods/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="paidhu-nr-social-icon" 
@@ -1142,7 +1138,7 @@ function App() {
                   </svg>
                 </a>
                 <a 
-                  href="https://youtube.com" 
+                  href="https://www.youtube.com/results?search_query=paidhu" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="paidhu-nr-social-icon" 
@@ -1155,10 +1151,10 @@ function App() {
                   </svg>
                 </a>
                 <a 
-                  href="mailto:connect@paidhu.com" 
+                  href="mailto:info@paidhu.com" 
                   className="paidhu-nr-social-icon" 
                   aria-label="Email Us"
-                  title="connect@paidhu.com"
+                  title="info@paidhu.com"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect width="20" height="16" x="2" y="4" rx="2"/>
@@ -1202,8 +1198,7 @@ function App() {
           <div className="paidhu-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="modal-top">
               <div>
-                <span className="modal-kicker">CONNECT WITH US</span>
-                <h3 className="modal-title">Partner with Paidhu Group</h3>
+                <h3 className="modal-title">Write to Us</h3>
               </div>
               <button className="modal-close-btn" onClick={() => setShowContactModal(false)}>✕</button>
             </div>
@@ -1225,7 +1220,7 @@ function App() {
                 />
               </div>
               <div className="input-field-group">
-                <label>Email Address</label>
+                <label>Email Address *</label>
                 <input 
                   type="email" 
                   name="email" 
@@ -1233,6 +1228,17 @@ function App() {
                   onChange={handleInputChange} 
                   required 
                   placeholder="name@company.com"
+                />
+              </div>
+              <div className="input-field-group">
+                <label>Phone Number *</label>
+                <input 
+                  type="tel" 
+                  name="phone" 
+                  value={formData.phone} 
+                  onChange={handleInputChange} 
+                  required 
+                  placeholder="+91 98765 43210"
                 />
               </div>
               <div className="input-field-group">
@@ -1293,7 +1299,11 @@ function App() {
         </div>
       )}
 
-      
+      <PaidhuVisionModal
+        isOpen={showVisionModal}
+        onClose={() => setShowVisionModal(false)}
+      />
+
     </div>
   );
 }

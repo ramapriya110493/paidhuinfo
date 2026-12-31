@@ -8,9 +8,22 @@
   background-color: #f7f7f9 !important;
   color: #1a1a1a !important;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
   padding: 0;
+}
+
+.paidhu-cr-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .paidhu-cr-form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -36,7 +49,7 @@
   height: 100%;
   background-image: url('/assets/careers_hero_bg.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   z-index: 1;
 }
 
@@ -48,10 +61,10 @@
   height: 100%;
   background: linear-gradient(
     90deg, 
-    rgba(6, 7, 9, 0.96) 0%, 
-    rgba(6, 7, 9, 0.88) 45%, 
-    rgba(6, 7, 9, 0.55) 75%, 
-    rgba(6, 7, 9, 0.82) 100%
+    rgba(10, 12, 16, 0.74) 0%, 
+    rgba(10, 12, 16, 0.48) 38%, 
+    rgba(10, 12, 16, 0.12) 64%, 
+    rgba(10, 12, 16, 0) 100%
   );
   z-index: 2;
 }

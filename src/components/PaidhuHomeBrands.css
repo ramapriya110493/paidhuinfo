@@ -286,16 +286,18 @@
   transform: none;
 }
 
-/* Horizontal Scrolling Filmstrip Container */
+/* Horizontal Scrolling Filmstrip Container — Centered & Balanced for 3 Brands */
 .paidhu-hb-thumbs-scroller {
   flex: 1;
   display: flex;
-  gap: 0.9rem;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 0.35rem 0.2rem;
+  padding: 0.35rem 0.5rem;
 }
 
 .paidhu-hb-thumbs-scroller::-webkit-scrollbar {
@@ -305,16 +307,16 @@
 /* Individual Thumbnail Card */
 .paidhu-hb-thumb-card {
   position: relative;
-  flex: 0 0 170px;
-  height: 96px;
-  border-radius: 4px;
+  flex: 0 1 260px;
+  height: 108px;
+  border-radius: 6px;
   overflow: hidden;
   cursor: pointer;
   background-color: #121722;
-  border: 2px solid transparent;
+  border: 2px solid rgba(255, 255, 255, 0.14);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0.8;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  opacity: 0.85;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
 .paidhu-hb-thumb-card:hover {
@@ -342,16 +344,16 @@
   transform: scale(1.06);
 }
 
-/* Subtle, un-intrusive thumbnail hover caption (Exact Tata Style - Clean Photography) */
+/* Always-visible subtle caption for instant scanning across all 3 brands */
 .paidhu-hb-thumb-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.15) 45%, transparent 70%);
   display: flex;
   align-items: flex-end;
-  padding: 0.4rem 0.55rem;
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  padding: 0.5rem 0.65rem;
+  opacity: 1;
+  transition: background 0.25s ease;
 }
 
 .paidhu-hb-thumb-card:hover .paidhu-hb-thumb-overlay,
@@ -360,10 +362,10 @@
 }
 
 .paidhu-hb-thumb-name {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.1;
+  line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -386,122 +388,198 @@
   z-index: 3;
 }
 
-/* ==========================================================================
-   MOBILE & TABLET RESPONSIVE REFINEMENTS (Optimized for All Viewports)
-   ========================================================================== */
+/* Clean Light Slide Variant (e.g. The Edible Flower Co. pure-white studio banner) */
+.paidhu-hb-section.is-light-slide .paidhu-hb-left-scrim {
+  background: none;
+}
+
+.paidhu-hb-section.is-light-slide .paidhu-hb-title-row,
+.paidhu-hb-section.is-light-slide .paidhu-hb-brand-title {
+  color: #0b1118 !important;
+  text-shadow: none !important;
+}
+
+.paidhu-hb-section.is-light-slide .paidhu-hb-link-icon {
+  color: #805d21;
+}
+
+.paidhu-hb-section.is-light-slide .paidhu-hb-tagline {
+  max-width: 470px;
+  color: #3f3b35 !important;
+  text-shadow: none !important;
+  border-left: 3px solid #c5a853;
+  padding-left: 1rem;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.58;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
 @media (max-width: 768px) {
-  .paidhu-hb-stage {
-    min-height: 520px;
-    height: 76vh;
-    max-height: 620px;
-  }
-  
-  /* Background positioning & responsive asset swap on mobile */
-  .paidhu-hb-bg-layer {
-    background-image: var(--mobile-bg) !important;
-    background-position: center top !important;
-    background-size: cover !important;
-  }
-
-  /* Bottom-up scrim on mobile so text is legible while top stays 100% bright */
-  .paidhu-hb-left-scrim {
-    background: linear-gradient(
-      to top,
-      rgba(8, 10, 15, 0.82) 0%,
-      rgba(8, 10, 15, 0.45) 40%,
-      transparent 72%
-    );
-  }
-  
-  .paidhu-hb-top-bar {
-    padding: 1.25rem 1rem 0;
-  }
-  
-  .paidhu-hb-narrative-wrap {
-    padding: 0 1.25rem 1rem;
-    margin-bottom: 0.5rem;
-    max-width: 100%;
-  }
-
-  .paidhu-hb-brand-title {
-    font-size: 1.85rem;
-  }
-
-  .paidhu-hb-filmstrip-bar {
-    padding: 0.75rem 0.65rem 0.9rem;
-    gap: 0.55rem;
-  }
-
-  .paidhu-hb-nav-btn {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
+  .paidhu-hb-thumbs-scroller {
+    justify-content: flex-start;
+    gap: 0.75rem;
   }
 
   .paidhu-hb-thumb-card {
-    flex: 0 0 120px;
-    height: 72px;
-    scroll-snap-align: center;
+    flex: 0 0 155px;
+    height: 88px;
+  }
+
+  .paidhu-hb-section.is-light-slide .paidhu-hb-left-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.65) 45%,
+      transparent 75%
+    );
+  }
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE REFINEMENTS (Clean Stacked Zero-Overlap Layout)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .paidhu-hb-stage {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    background-color: #080a0f;
+  }
+
+  /* Hide inactive slides and show full crisp active banner above text */
+  .paidhu-hb-bg-layer {
+    display: none;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 8.8;
+    opacity: 1;
+    transform: none;
+    background-image: var(--mobile-bg) !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-color: #0f131b;
+  }
+
+  .paidhu-hb-bg-layer.active {
+    display: block;
+  }
+
+  .paidhu-hb-section.is-light-slide .paidhu-hb-bg-layer.active {
+    background-color: #ffffff;
+  }
+
+  /* No muddy overlay blocking the product banner on mobile */
+  .paidhu-hb-left-scrim,
+  .paidhu-hb-section.is-light-slide .paidhu-hb-left-scrim,
+  .paidhu-hb-right-rail-tab {
+    display: none !important;
+  }
+
+  /* Clean obsidian narrative bar directly BELOW the image */
+  .paidhu-hb-narrative-wrap {
+    position: relative;
+    z-index: 3;
+    padding: 1.25rem 1.15rem 1.1rem;
+    margin: 0;
+    max-width: 100%;
+    background-color: #080a0f;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paidhu-hb-kicker-pill {
+    font-size: 0.65rem;
+    padding: 0.28rem 0.7rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .paidhu-hb-title-row,
+  .paidhu-hb-brand-title,
+  .paidhu-hb-section.is-light-slide .paidhu-hb-title-row,
+  .paidhu-hb-section.is-light-slide .paidhu-hb-brand-title {
+    color: #ffffff !important;
+    text-shadow: none !important;
+    font-size: 1.7rem;
+  }
+
+  .paidhu-hb-section.is-light-slide .paidhu-hb-link-icon {
+    color: #d4af37;
+  }
+
+  .paidhu-hb-section.is-light-slide .paidhu-hb-tagline {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.92rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .paidhu-hb-action-btn {
+    padding: 0.65rem 1.4rem;
+    font-size: 0.85rem;
+  }
+
+  /* Fit all 3 brand thumbnails neatly side-by-side with zero cutoff */
+  .paidhu-hb-filmstrip-bar {
+    position: relative;
+    padding: 0.75rem 1rem 1.1rem;
+    background-color: #080a0f;
+    gap: 0;
+  }
+
+  .paidhu-hb-nav-btn {
+    display: none;
+  }
+
+  .paidhu-hb-thumbs-scroller {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding: 0;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .paidhu-hb-thumb-card {
+    flex: none;
+    width: 100%;
+    height: 76px;
+    border-radius: 5px;
+  }
+
+  .paidhu-hb-thumb-overlay {
+    padding: 0.3rem 0.4rem;
+  }
+
+  .paidhu-hb-thumb-name {
+    font-size: 0.65rem;
+    white-space: normal;
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 }
 
 @media (max-width: 480px) {
-  .paidhu-hb-stage {
-    min-height: 480px;
-    height: 78vh;
-    max-height: 580px;
-  }
-
-  .paidhu-hb-top-bar {
-    padding: 1rem 0.85rem 0;
-  }
-
-  .paidhu-hb-floating-pill {
-    padding: 0.4rem 0.9rem;
-  }
-
-  .paidhu-hb-floating-pill span {
-    font-size: 0.72rem;
+  .paidhu-hb-bg-layer {
+    aspect-ratio: 16 / 9;
   }
 
   .paidhu-hb-narrative-wrap {
-    padding: 0 0.95rem 0.75rem;
-    margin-bottom: 0.35rem;
+    padding: 1.1rem 1rem 0.95rem;
   }
 
-  .paidhu-hb-kicker-pill {
-    font-size: 0.62rem;
-    padding: 0.25rem 0.65rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .paidhu-hb-brand-title {
-    font-size: 1.6rem;
-  }
-
-  .paidhu-hb-action-btn {
-    padding: 0.58rem 1.25rem;
-    font-size: 0.8rem;
-  }
-
-  .paidhu-hb-filmstrip-bar {
-    padding: 0.6rem 0.45rem 0.75rem;
-    gap: 0.4rem;
-  }
-
-  .paidhu-hb-nav-btn {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
+  .paidhu-hb-brand-title,
+  .paidhu-hb-section.is-light-slide .paidhu-hb-brand-title {
+    font-size: 1.45rem;
   }
 
   .paidhu-hb-thumb-card {
-    flex: 0 0 105px;
-    height: 64px;
-    scroll-snap-align: center;
-  }
-
-  .paidhu-hb-thumb-name {
-    font-size: 0.64rem;
+    height: 66px;
   }
 }

@@ -14,11 +14,24 @@ export const PaidhuHomeBrands = ({ onOpenBrandModal }) => {
       kicker: 'OUR BRANDS',
       tagline: 'Tradition in Every Spoon. Taste in Every Bite – Syrups, Spreads & Chutneys',
       description: 'Micro-infused flower spreads, handcrafted syrups, and traditional floral chutneys delivering delightful taste and freshness in every bite.',
-      image: '/assets/paidhu_floffi_clean.jpg',
-      mobileImage: '/assets/paidhu_floffi_mobile.jpg',
-      thumb: '/assets/paidhu_floffi_clean.jpg',
+      image: '/assets/paidhu_floffi_hd.jpg',
+      mobileImage: '/assets/paidhu_floffi_hd.jpg',
+      thumb: '/assets/paidhu_floffi_hd.jpg',
       bgPosition: 'center center',
       url: 'https://floffi.in'
+    },
+    {
+      id: 'edibleflowerco',
+      name: 'The Edible Flower Co.',
+      kicker: 'OUR BRANDS',
+      tagline: '100% Natural Edible Flower Foods – Farm-Direct Purity',
+      description: 'Pure edible flower-based foods crafted with natural botanicals and traditional wisdom, bringing floral wellness to everyday dining.',
+      image: '/assets/edible_flower_co_banner.jpg',
+      mobileImage: '/assets/edible_flower_co_banner.jpg',
+      thumb: '/assets/edible_flower_co_banner.jpg',
+      bgPosition: 'center center',
+      isLight: true,
+      url: 'https://www.paidhuethicalfoods.com/edible-flowers'
     },
     {
       id: 'paidhusaffron',
@@ -30,64 +43,6 @@ export const PaidhuHomeBrands = ({ onOpenBrandModal }) => {
       mobileImage: '/assets/paidhu_saffron_harvest_field.jpg',
       thumb: '/assets/paidhu_saffron_harvest_field.jpg',
       url: 'https://paidhusaffron.com'
-    },
-    {
-      id: 'bloomcookies',
-      name: 'Bloom Cookies',
-      kicker: 'OUR BRANDS',
-      tagline: 'Made with Real Flowers. Baked with Love – 100% Natural',
-      description: 'Baked with pure A2 clarified butter and real organic edible flower petals, delivering pure crisp indulgence with zero hydrogenated fats.',
-      image: '/assets/paidhu_bloom_cookies_clean.jpg',
-      mobileImage: '/assets/paidhu_bloom_cookies_mobile.jpg',
-      thumb: '/assets/paidhu_bloom_cookies_clean.jpg',
-      bgPosition: 'center center',
-      url: 'https://paidhuethicalfoods.com'
-    },
-    {
-      id: 'medleyteas',
-      name: 'Medley Teas',
-      kicker: 'OUR BRANDS',
-      tagline: 'Nature’s Goodness in Every Sip – Whole-Flower Herbal Teas',
-      description: 'A perfect blend of purity, taste, and tradition crafted with Saffron, Lavender, Blue Pea, and Hibiscus blossoms to nourish body and soul.',
-      image: '/assets/paidhu_medley_teas_clean.jpg',
-      mobileImage: '/assets/paidhu_medley_teas_mobile.jpg',
-      thumb: '/assets/paidhu_medley_teas_clean.jpg',
-      bgPosition: 'center center',
-      url: 'https://paidhuethicalfoods.com'
-    },
-    {
-      id: 'viyara',
-      name: 'VIYARA Tech',
-      kicker: 'OUR BRANDS',
-      tagline: 'Enterprise Software, Edge Architecture & Growth Engines',
-      description: 'Powering ethical businesses with next-generation digital platforms, predictive analytics, and decentralized supply-chain farm ledgers.',
-      image: '/assets/hero_tech.jpg',
-      mobileImage: '/assets/hero_tech.jpg',
-      thumb: '/assets/hero_viyara_team.jpg',
-      url: 'https://viyara.co.in'
-    },
-    {
-      id: 'petaljam',
-      name: 'Petal Jam',
-      kicker: 'OUR BRANDS',
-      tagline: 'Nature’s Floral Goodness in Every Jar – Handcrafted with Real Flowers',
-      description: 'Delicious petal jams crafted with fresh edible flowers (Hibiscus, Tanner’s, Neem Flower, and Damask Rose), pure ingredients, and the goodness of nature.',
-      image: '/assets/paidhu_petal_jam_clean.jpg',
-      mobileImage: '/assets/paidhu_petal_jam_mobile.jpg',
-      thumb: '/assets/paidhu_petal_jam_clean.jpg',
-      bgPosition: 'center center',
-      url: 'https://paidhuethicalfoods.com'
-    },
-    {
-      id: 'kalikasphere',
-      name: 'KalikaSphere Labs',
-      kicker: 'OUR BRANDS',
-      tagline: 'Creative Innovation Academy & Food Bio-Science Workshops',
-      description: 'Bridging design thinking, food innovation, and practical youth mentorship to nurture visionary entrepreneurs in sustainable wellness.',
-      image: '/assets/kalikasphere_luxury_academy.jpg',
-      mobileImage: '/assets/kalikasphere_luxury_academy.jpg',
-      thumb: '/assets/hero_education.jpg',
-      url: 'https://kalikasphere.com'
     }
   ];
 
@@ -127,7 +82,7 @@ export const PaidhuHomeBrands = ({ onOpenBrandModal }) => {
 
   return (
     <section 
-      className="paidhu-hb-section" 
+      className={`paidhu-hb-section ${currentBrand.isLight ? 'is-light-slide' : ''}`}
       id="our-brands-home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -173,6 +128,12 @@ export const PaidhuHomeBrands = ({ onOpenBrandModal }) => {
             <h2 className="paidhu-hb-brand-title">{currentBrand.name}</h2>
             <ExternalLink className="paidhu-hb-link-icon" size={26} strokeWidth={2.2} />
           </a>
+
+          {currentBrand.isLight && (
+            <p className="paidhu-hb-tagline">
+              {currentBrand.description}
+            </p>
+          )}
 
           <a
             href={currentBrand.url}

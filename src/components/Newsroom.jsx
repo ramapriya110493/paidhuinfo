@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './PaidhuNewsroom.css';
+import { sendToPaidhuEmail } from '../utils/sendToPaidhuEmail';
 import { 
   Share2, 
   RotateCw, 
@@ -15,7 +16,7 @@ import {
   ZoomOut
 } from 'lucide-react';
 
-export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
+export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch, onOpenVision }) => {
   // 1. Interactive Indian Express Modal State
   const [showExpressModal, setShowExpressModal] = useState(false);
   const [modalMode, setModalMode] = useState('clipping'); // 'clipping' | 'text'
@@ -30,7 +31,7 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
   const trendingTags = [
     { id: 'TheNewIndianExpress', label: '#TheNewIndianExpress' },
     { id: 'EdibleFlowers', label: '#EdibleFlowers' },
-    { id: 'JustBHappy', label: '#JustBHappy' },
+    { id: 'PaidhuFarms', label: '#PaidhuFarms' },
     { id: 'RegenerativeFarming', label: '#RegenerativeFarming' },
     { id: 'SaffronPurity', label: '#SaffronPurity' },
     { id: 'PesticideFree', label: '#PesticideFree' },
@@ -53,7 +54,7 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
   const factsList = [
     {
       title: 'Did you know',
-      quote: "As featured in The New Indian Express, Paidhu's 'Just B Happy' initiative in Pollachi partners with regional farmers to cultivate safe, pesticide-free edible flowers with 100% farm-to-fork traceability.",
+      quote: "As featured in The New Indian Express, Paidhu's 'Paidhu Farms' initiative in Pollachi partners with regional farmers to cultivate safe, pesticide-free edible flowers with 100% farm-to-fork traceability.",
       source: 'The New Indian Express • National Press Spotlight'
     },
     {
@@ -100,14 +101,22 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
   const [emailInput, setEmailInput] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (emailInput.trim()) {
+    const email = emailInput.trim();
+    if (!email) return;
+    try {
+      await sendToPaidhuEmail('New Newsletter Subscription (Newsroom)', {
+        email,
+        source: 'Newsroom Footer Newsletter',
+      });
       setSubscribed(true);
       setTimeout(() => {
         setEmailInput('');
         setSubscribed(false);
       }, 3500);
+    } catch {
+      alert('Could not subscribe right now. Please email info@paidhu.com.');
     }
   };
 
@@ -295,15 +304,15 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
             className="paidhu-nr-card-white"
             onClick={() => setActiveStoryModal({
               kicker: 'FARMER EMPOWERMENT',
-              title: 'Paidhu Expands "Just B Happy" Pesticide-Free Farmer Network in Pollachi',
+              title: 'Paidhu Expands "Paidhu Farms" Pesticide-Free Farmer Network in Pollachi',
               date: '28 Oct 2026',
-              content: `POLLACHI — Building upon the recognition highlighted by The New Indian Express, Paidhu has onboarded an additional 120 certified smallholder farmers into its 'Just B Happy' initiative.\n\nThe program provides agronomist advisory, organic bio-fertilizer subsidies, and buy-back guarantees for culinary-grade Moringa, Hibiscus, Chinese Ixora, and Neem flowers.`
+              content: `POLLACHI — Building upon the recognition highlighted by The New Indian Express, Paidhu has onboarded an additional 120 certified smallholder farmers into its 'Paidhu Farms' initiative.\n\nThe program provides agronomist advisory, organic bio-fertilizer subsidies, and buy-back guarantees for culinary-grade Moringa, Hibiscus, Chinese Ixora, and Neem flowers.`
             })}
           >
             <div>
               <span className="paidhu-nr-card-kicker">FARMER EMPOWERMENT</span>
               <h3 className="paidhu-nr-card-title">
-                Paidhu Expands "Just B Happy" Pesticide-Free Farmer Network in Pollachi
+                Paidhu Expands "Paidhu Farms" Pesticide-Free Farmer Network in Pollachi
               </h3>
               <div className="paidhu-nr-card-quote-box">
                 <div className="paidhu-nr-card-gold-line" />
@@ -317,7 +326,7 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
               <span className="paidhu-nr-card-date">28 Oct 2026</span>
               <button 
                 className="paidhu-nr-share-btn" 
-                onClick={(e) => handleShare(e, 'Paidhu Expands "Just B Happy" Farmer Network')}
+                onClick={(e) => handleShare(e, 'Paidhu Expands "Paidhu Farms" Farmer Network')}
                 title="Share this release"
               >
                 <Share2 size={16} />
@@ -569,10 +578,10 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">Businesses</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="https://floffi.in" target="_blank" rel="noopener noreferrer">Floffi</a></li>
+                <li><a href="https://www.paidhuethicalfoods.com/" target="_blank" rel="noopener noreferrer">Paidhu Ethical Foods</a></li>
                 <li><a href="https://viyara.co.in" target="_blank" rel="noopener noreferrer">Viyara</a></li>
-                <li><a href="https://paidhuethicalfoods.com" target="_blank" rel="noopener noreferrer">Bloom Cookies</a></li>
-                <li><a href="https://paidhuethicalfoods.com" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
+                <li><a href="https://www.paidhuethicalfoods.com/edible-flowers" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
+                <li><a href="https://kalikasphere.com/" target="_blank" rel="noopener noreferrer">KalikaSphere</a></li>
               </ul>
             </div>
 
@@ -580,8 +589,8 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">Community</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="#newsroom" onClick={() => setShowExpressModal(true)}>Just B Happy Farm</a></li>
-                <li><a href="#newsroom">Family Tales</a></li>
+                <li><a href="https://chat.whatsapp.com/H1ECUmlOhe1IVuf2X9F9lE" target="_blank" rel="noopener noreferrer">Paidhu Farms</a></li>
+                <li><a href="https://chat.whatsapp.com/H1ECUmlOhe1IVuf2X9F9lE" target="_blank" rel="noopener noreferrer">Family Tales</a></li>
               </ul>
             </div>
 
@@ -589,7 +598,7 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">About Us</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="#home" onClick={onNavigateHome}>The Paidhu Vision</a></li>
+                <li><a href="#vision" onClick={(e) => { e.preventDefault(); if (onOpenVision) onOpenVision(); }}>The Paidhu Vision</a></li>
               </ul>
             </div>
 
@@ -623,7 +632,7 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
 
               <div className="paidhu-nr-social-row">
                 <a 
-                  href="https://instagram.com" 
+                  href="https://www.instagram.com/paidhu_ethicalfoods/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="paidhu-nr-social-icon" 
@@ -637,7 +646,7 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
                   </svg>
                 </a>
                 <a 
-                  href="https://youtube.com" 
+                  href="https://www.youtube.com/results?search_query=paidhu" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="paidhu-nr-social-icon" 
@@ -650,10 +659,10 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
                   </svg>
                 </a>
                 <a 
-                  href="mailto:connect@paidhu.com" 
+                  href="mailto:info@paidhu.com" 
                   className="paidhu-nr-social-icon" 
                   aria-label="Email Us"
-                  title="connect@paidhu.com"
+                  title="info@paidhu.com"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect width="20" height="16" x="2" y="4" rx="2"/>
@@ -883,10 +892,10 @@ export const Newsroom = ({ onNavigateHome, onOpenContact, onOpenSearch }) => {
                     </p>
 
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1a1a1a', marginTop: '2rem', marginBottom: '0.75rem' }}>
-                      A Call for Action: The "Just B Happy" Initiative
+                      A Call for Action: The "Paidhu Farms" Initiative
                     </h3>
                     <p style={{ marginBottom: '1.2rem' }}>
-                      To encourage safe edible flower cultivation, Paidhu has launched <strong>'Just B Happy'</strong>, a network that educates cultivators on growing flowers specifically for consumption. Farmers can dedicate a small portion of their land to edible flower cultivation, receive guidance from agricultural consultants, and sell their produce directly to the brand.
+                      To encourage safe edible flower cultivation, Paidhu has launched <strong>'Paidhu Farms'</strong>, a network that educates cultivators on growing flowers specifically for consumption. Farmers can dedicate a small portion of their land to edible flower cultivation, receive guidance from agricultural consultants, and sell their produce directly to the brand.
                     </p>
 
                     <div style={{

@@ -1,14 +1,14 @@
 import React from 'react';
 import './TataBusinessDropdown.css';
 
-export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSection }) => {
+export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSection, onOpenVision }) => {
   // 1. Business mode data (with categories as requested)
   const businesses = [
     {
-      name: 'Floffi',
-      category: 'Floral Gastronomy & Gourmet Spreads',
-      domain: 'floffi.in',
-      url: 'https://floffi.in'
+      name: 'Paidhu Ethical Foods',
+      category: 'Ethical Farm-Direct Floral Foods & Pure Saffron',
+      domain: 'paidhuethicalfoods.com',
+      url: 'https://www.paidhuethicalfoods.com/'
     },
     {
       name: 'Viyara',
@@ -17,16 +17,16 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
       url: 'https://viyara.co.in'
     },
     {
-      name: 'Bloom Cookies',
-      category: 'Artisanal Edible Flower Confections',
-      domain: 'paidhuethicalfoods.com',
-      url: 'https://paidhuethicalfoods.com'
-    },
-    {
       name: 'The Edible Flower Co.',
       category: '100% Natural Edible Flower Foods',
       domain: 'paidhuethicalfoods.com',
-      url: 'https://paidhuethicalfoods.com'
+      url: 'https://www.paidhuethicalfoods.com/edible-flowers'
+    },
+    {
+      name: 'KalikaSphere',
+      category: 'A 360° Space for Skill Development',
+      domain: 'kalikasphere.com',
+      url: 'https://kalikasphere.com/'
     }
   ];
 
@@ -38,19 +38,14 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
       url: 'https://floffi.in'
     },
     {
-      name: 'Viyara',
-      category: 'Enterprise Cloud & SaaS Engines',
-      url: 'https://viyara.co.in'
-    },
-    {
-      name: 'Bloom Cookies',
-      category: 'Artisanal Edible Flower Confections',
-      url: 'https://paidhuethicalfoods.com'
-    },
-    {
       name: 'The Edible Flower Co.',
       category: '100% Natural Edible Flower Foods',
-      url: 'https://paidhuethicalfoods.com'
+      url: 'https://www.paidhuethicalfoods.com/edible-flowers'
+    },
+    {
+      name: 'Paidhu Saffron',
+      category: 'Pure Grade-A Kashmiri Saffron',
+      url: 'https://paidhusaffron.com'
     }
   ];
 
@@ -58,15 +53,15 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
   const aboutColumns = [
     {
       items: [
-        { label: 'Paidhu Corporate', target: 'home' },
-        { label: 'Values and Purpose', target: 'newsroom' },
+        { label: 'Paidhu Corporate', target: 'vision' },
+        { label: 'Values and Purpose', target: 'vision' },
         { label: 'Paidhu Code of Conduct', target: 'newsroom' },
       ]
     },
     {
       items: [
-        { label: 'Heritage', target: 'home' },
-        { label: 'Leadership', target: 'home' },
+        { label: 'Heritage', target: 'vision' },
+        { label: 'Leadership', target: 'vision' },
         { label: 'Partnerships & Community', target: 'ecosystem' },
       ]
     },
@@ -74,7 +69,6 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
       items: [
         { label: 'Sustainability', target: 'newsroom' },
         { label: 'Innovation', target: 'ecosystem' },
-        { label: 'Research & Publications', target: 'newsroom' },
       ]
     }
   ];
@@ -91,7 +85,16 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
              ABOUT US MODE (Image 2 Tata.com Reference - NO INVESTORS SECTION)
              ========================================================================= */
           <div className="tata-about-wrapper">
-            <h3 className="tata-about-main-title">The Paidhu group</h3>
+            <h3
+              className="tata-about-main-title"
+              style={{ cursor: 'pointer' }}
+              onClick={() => {
+                onClose();
+                if (onOpenVision) onOpenVision();
+              }}
+            >
+              The Paidhu group
+            </h3>
 
             <div className="tata-compact-divider" />
 
@@ -231,7 +234,7 @@ export const TataBusinessDropdown = ({ mode = 'business', onClose, onNavigateSec
                     onClose();
                   }}
                 >
-                  Farmer Network: "Just B Happy"
+                  Farmer Network: "Paidhu Farms"
                 </a>
                 <a
                   href="#contact"

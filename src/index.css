@@ -53,14 +53,21 @@ html, body {
   background-color: var(--bg-black);
   color: var(--text-white);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   min-height: 100vh;
   width: 100%;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Custom Scrollbar */
@@ -81,10 +88,11 @@ html, body {
 
 .paidhu-luxury-app {
   width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   background-color: var(--bg-black);
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -264,7 +272,7 @@ html, body {
   position: fixed;
   top: 76px;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: calc(100vh - 76px);
   background: rgba(2, 2, 4, 0.82);
   backdrop-filter: blur(14px);
@@ -3124,9 +3132,39 @@ html, body {
     min-height: 100%;
   }
   .hero-slide-layer {
-    background-image: var(--mobile-bg) !important;
-    background-position: center top !important;
+    background-image: var(--desktop-bg) !important;
+    background-position: 62% center !important;
     background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+  .hero-slide-layer.slide-tech {
+    background-image: none !important;
+    background-color: #0b0d12 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-slide-layer.slide-tech::before {
+    content: '';
+    position: absolute;
+    inset: -24px;
+    background-image: var(--desktop-bg);
+    background-size: cover;
+    background-position: center center;
+    filter: blur(22px) brightness(0.45);
+    z-index: 0;
+  }
+  .hero-slide-layer.slide-tech::after {
+    content: '';
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background-image: var(--desktop-bg);
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
   }
   .hero-vertical-navigation {
     display: none;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './PaidhuHomeCareers.css';
-import { ArrowRight, Users, ShieldAlert, X, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Users, ShieldAlert, X } from 'lucide-react';
 
 export const PaidhuHomeCareers = ({ onNavigateCareers }) => {
   // 1. Featured Jobs Cycler State (Card 4)
@@ -98,66 +98,41 @@ export const PaidhuHomeCareers = ({ onNavigateCareers }) => {
             </div>
           </div>
 
-          {/* CARD 2: TOP-RIGHT WIDE CARD (For Students & Researchers) */}
+          {/* CARD 2: TOP-RIGHT WIDE CARD (Internships & Research) */}
           <div 
             className="paidhu-hc-card-student"
             onClick={onNavigateCareers}
             role="button"
             tabIndex={0}
-            aria-label="Explore Paidhu Young Innovators Challenge"
+            aria-label="Explore Paidhu Research and Innovation Fellowship"
           >
             <div className="paidhu-hc-student-content">
               <div>
-                <div className="paidhu-hc-student-kicker">FOR STUDENTS & RESEARCHERS</div>
+                <div className="paidhu-hc-student-kicker">INTERNSHIPS &amp; RESEARCH</div>
                 <div className="paidhu-hc-student-badge-title">
                   <h4 className="paidhu-hc-student-title">
-                    Paidhu Young Innovators Challenge 2026
+                    Paidhu Research &amp; Innovation Fellowship
                   </h4>
                 </div>
               </div>
 
               <p className="paidhu-hc-student-desc">
-                <strong>#FloraToFood</strong> Exploring sustainable edible flower science and clean food solutions. Good luck to the participants!
+                <strong>#GrowWithPaidhu</strong> Hands-on internships in food science, sustainable botanicals, and modern product engineering alongside our lab and tech teams.
               </p>
             </div>
 
             <div className="paidhu-hc-student-media">
               <img 
                 src="/assets/careers_student_challenge.png" 
-                alt="Paidhu Young Innovator" 
+                alt="Paidhu Research and Innovation Fellow" 
                 className="paidhu-hc-student-img"
               />
-              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-create">CREATE</span>
-              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-step">STEPPING UP</span>
+              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-create">INTERNSHIPS</span>
+              <span className="paidhu-hc-doodle-tag paidhu-hc-doodle-step">LEARN &amp; BUILD</span>
 
               <div className="paidhu-hc-student-arrow">
                 <ArrowRight size={18} />
               </div>
-            </div>
-          </div>
-
-          {/* CARD 3: BOTTOM-LEFT CARD (In Numbers) */}
-          <div 
-            className="paidhu-hc-card-numbers"
-            onClick={onNavigateCareers}
-            role="button"
-            tabIndex={0}
-            aria-label="View Paidhu Purity & Standards"
-          >
-            <div className="paidhu-hc-numbers-kicker">IN NUMBERS</div>
-
-            <div className="paidhu-hc-numbers-body">
-              <ShieldCheck className="paidhu-hc-numbers-icon" strokeWidth={1.5} />
-              <div className="paidhu-hc-numbers-stat">100%</div>
-              <div className="paidhu-hc-numbers-label">
-                Certified Single-Origin & Pesticide-Free Harvest
-              </div>
-            </div>
-
-            <div className="paidhu-hc-numbers-footer">
-              <button className="paidhu-hc-arrow-btn" aria-label="Explore Careers">
-                <ArrowRight size={18} />
-              </button>
             </div>
           </div>
 

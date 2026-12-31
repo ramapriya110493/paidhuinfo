@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './PaidhuCareers.css';
 import './PaidhuNewsroom.css';
+import { sendToPaidhuEmail } from '../utils/sendToPaidhuEmail';
 import { 
   ChevronDown, 
   ChevronRight, 
@@ -14,10 +15,12 @@ import {
   Sparkles, 
   X, 
   CheckCircle2, 
-  ArrowRight 
+  ArrowRight,
+  Upload,
+  FileText
 } from 'lucide-react';
 
-export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) => {
+export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact, onOpenVision }) => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedJob, setSelectedJob] = useState(null);
   const [appliedSuccess, setAppliedSuccess] = useState(false);
@@ -29,19 +32,38 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
     linkedin: '',
     notes: ''
   });
+  const [resumeFile, setResumeFile] = useState(null);
+  const [isDraggingResume, setIsDraggingResume] = useState(false);
+
+  const handleResumeSelect = (file) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Please upload a resume file smaller than 5 MB.');
+      return;
+    }
+    setResumeFile(file);
+  };
 
   // Newsletter state
   const [emailInput, setEmailInput] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (emailInput.trim()) {
+    const email = emailInput.trim();
+    if (!email) return;
+    try {
+      await sendToPaidhuEmail('New Newsletter Subscription (Careers)', {
+        email,
+        source: 'Careers Footer Newsletter',
+      });
       setSubscribed(true);
       setTimeout(() => {
         setEmailInput('');
         setSubscribed(false);
       }, 3500);
+    } catch {
+      alert('Could not subscribe right now. Please email info@paidhu.com.');
     }
   };
 
@@ -90,14 +112,29 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleApplicationSubmit = (e) => {
+  const handleApplicationSubmit = async (e) => {
     e.preventDefault();
-    setAppliedSuccess(true);
-    setTimeout(() => {
-      setAppliedSuccess(false);
-      setSelectedJob(null);
-      setFormData({ name: '', email: '', phone: '', experience: '', linkedin: '', notes: '' });
-    }, 2800);
+    try {
+      await sendToPaidhuEmail(
+        `Job Application: ${selectedJob ? selectedJob.title : 'Paidhu Careers'}`,
+        {
+          role: selectedJob ? selectedJob.title : 'General',
+          ...formData,
+          resumeFileName: resumeFile ? resumeFile.name : 'Not attached',
+          source: 'Careers Application Form',
+        },
+        resumeFile
+      );
+      setAppliedSuccess(true);
+      setTimeout(() => {
+        setAppliedSuccess(false);
+        setSelectedJob(null);
+        setResumeFile(null);
+        setFormData({ name: '', email: '', phone: '', experience: '', linkedin: '', notes: '' });
+      }, 2800);
+    } catch {
+      alert('Could not submit right now. Please email your application and resume to info@paidhu.com.');
+    }
   };
 
   return (
@@ -215,6 +252,75 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
             ))}
           </div>
 
+          {/* General "Drop Your Resume" Card */}
+          <div
+            style={{
+              marginTop: '2.2rem',
+              padding: '2rem 2.2rem',
+              borderRadius: '10px',
+              background: 'linear-gradient(135deg, #0d1118 0%, #182233 100%)',
+              border: '1px solid rgba(197, 168, 83, 0.4)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1.5rem',
+            }}
+          >
+            <div style={{ maxWidth: '580px' }}>
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: '#d4af37',
+                  marginBottom: '0.5rem',
+                }}
+              >
+                DON&apos;T SEE YOUR ROLE?
+              </span>
+              <h3
+                style={{
+                  margin: '0 0 0.45rem',
+                  fontSize: '1.45rem',
+                  fontWeight: 700,
+                  color: '#ffffff',
+                }}
+              >
+                Drop Your Resume With Us
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: '0.94rem',
+                  lineHeight: 1.55,
+                  color: 'rgba(255, 255, 255, 0.78)',
+                }}
+              >
+                We are always excited to meet talented people. Upload your resume (PDF, DOC, or DOCX) and our team will review it at <strong style={{ color: '#f3e887' }}>info@paidhu.com</strong>.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="paidhu-cr-job-btn"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}
+              onClick={() =>
+                setSelectedJob({
+                  id: 'general-resume',
+                  department: 'TALENT POOL',
+                  title: 'General Application',
+                  location: 'Paidhu Group',
+                })
+              }
+            >
+              <Upload size={17} />
+              <span>Drop Your Resume →</span>
+            </button>
+          </div>
+
         </div>
       </section>
 
@@ -231,10 +337,10 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">Businesses</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="https://floffi.in" target="_blank" rel="noopener noreferrer">Floffi</a></li>
+                <li><a href="https://www.paidhuethicalfoods.com/" target="_blank" rel="noopener noreferrer">Paidhu Ethical Foods</a></li>
                 <li><a href="https://viyara.co.in" target="_blank" rel="noopener noreferrer">Viyara</a></li>
-                <li><a href="https://paidhuethicalfoods.com" target="_blank" rel="noopener noreferrer">Bloom Cookies</a></li>
-                <li><a href="https://paidhuethicalfoods.com" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
+                <li><a href="https://www.paidhuethicalfoods.com/edible-flowers" target="_blank" rel="noopener noreferrer">The Edible Flower Co.</a></li>
+                <li><a href="https://kalikasphere.com/" target="_blank" rel="noopener noreferrer">KalikaSphere</a></li>
               </ul>
             </div>
 
@@ -242,8 +348,8 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">Community</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="#newsroom" onClick={onNavigateNewsroom}>Just B Happy Farm</a></li>
-                <li><a href="#newsroom" onClick={onNavigateNewsroom}>Family Tales</a></li>
+                <li><a href="https://chat.whatsapp.com/H1ECUmlOhe1IVuf2X9F9lE" target="_blank" rel="noopener noreferrer">Paidhu Farms</a></li>
+                <li><a href="https://chat.whatsapp.com/H1ECUmlOhe1IVuf2X9F9lE" target="_blank" rel="noopener noreferrer">Family Tales</a></li>
               </ul>
             </div>
 
@@ -251,7 +357,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
             <div className="paidhu-nr-footer-col">
               <h4 className="paidhu-nr-footer-heading">About Us</h4>
               <ul className="paidhu-nr-footer-list">
-                <li><a href="#home" onClick={onNavigateHome}>The Paidhu Vision</a></li>
+                <li><a href="#vision" onClick={(e) => { e.preventDefault(); if (onOpenVision) onOpenVision(); }}>The Paidhu Vision</a></li>
               </ul>
             </div>
 
@@ -285,7 +391,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
 
               <div className="paidhu-nr-social-row">
                 <a 
-                  href="https://instagram.com" 
+                  href="https://www.instagram.com/paidhu_ethicalfoods/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="paidhu-nr-social-icon" 
@@ -299,7 +405,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
                   </svg>
                 </a>
                 <a 
-                  href="https://youtube.com" 
+                  href="https://www.youtube.com/results?search_query=paidhu" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="paidhu-nr-social-icon" 
@@ -312,10 +418,10 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
                   </svg>
                 </a>
                 <a 
-                  href="mailto:connect@paidhu.com" 
+                  href="mailto:info@paidhu.com" 
                   className="paidhu-nr-social-icon" 
                   aria-label="Email Us"
-                  title="connect@paidhu.com"
+                  title="info@paidhu.com"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect width="20" height="16" x="2" y="4" rx="2"/>
@@ -398,7 +504,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
                     />
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div className="paidhu-cr-form-grid-2">
                     <div className="paidhu-cr-form-group">
                       <label className="paidhu-cr-form-label">Email Address *</label>
                       <input 
@@ -423,7 +529,7 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div className="paidhu-cr-form-grid-2">
                     <div className="paidhu-cr-form-group">
                       <label className="paidhu-cr-form-label">Years of Experience</label>
                       <input 
@@ -444,6 +550,109 @@ export const Careers = ({ onNavigateHome, onNavigateNewsroom, onOpenContact }) =
                         onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
                       />
                     </div>
+                  </div>
+
+                  <div className="paidhu-cr-form-group">
+                    <label className="paidhu-cr-form-label" htmlFor="career-resume-upload">
+                      Upload / Drop Resume (PDF, DOC, DOCX • Max 5 MB)
+                    </label>
+                    <label
+                      htmlFor="career-resume-upload"
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDraggingResume(true);
+                      }}
+                      onDragLeave={() => setIsDraggingResume(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setIsDraggingResume(false);
+                        handleResumeSelect(e.dataTransfer.files?.[0]);
+                      }}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.75rem',
+                        padding: '0.9rem 1rem',
+                        borderRadius: '8px',
+                        border: `1.5px dashed ${isDraggingResume ? '#c5a853' : '#cbd5e1'}`,
+                        backgroundColor: isDraggingResume ? 'rgba(197, 168, 83, 0.1)' : '#f8fafc',
+                        cursor: 'pointer',
+                        transition: 'border-color 0.2s ease, background-color 0.2s ease',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', minWidth: 0 }}>
+                        {resumeFile ? (
+                          <FileText size={20} color="#805d21" style={{ flexShrink: 0 }} />
+                        ) : (
+                          <Upload size={20} color="#64748b" style={{ flexShrink: 0 }} />
+                        )}
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{
+                            fontSize: '0.88rem',
+                            fontWeight: 600,
+                            color: resumeFile ? '#0f172a' : '#334155',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}>
+                            {resumeFile
+                              ? resumeFile.name
+                              : 'Click to upload or drag & drop your resume'}
+                          </div>
+                          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                            {resumeFile
+                              ? `${(resumeFile.size / 1024).toFixed(0)} KB • Attached for info@paidhu.com`
+                              : 'PDF, DOC, or DOCX up to 5 MB'}
+                          </div>
+                        </div>
+                      </div>
+
+                      {resumeFile ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setResumeFile(null);
+                          }}
+                          style={{
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#475569',
+                            borderRadius: '6px',
+                            padding: '0.25rem 0.55rem',
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            flexShrink: 0,
+                          }}
+                          aria-label="Remove resume file"
+                        >
+                          Remove
+                        </button>
+                      ) : (
+                        <span style={{
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          color: '#805d21',
+                          background: 'rgba(197, 168, 83, 0.16)',
+                          padding: '0.3rem 0.65rem',
+                          borderRadius: '6px',
+                          flexShrink: 0,
+                        }}>
+                          Browse
+                        </span>
+                      )}
+
+                      <input
+                        id="career-resume-upload"
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        style={{ display: 'none' }}
+                        onChange={(e) => handleResumeSelect(e.target.files?.[0])}
+                      />
+                    </label>
                   </div>
 
                   <div className="paidhu-cr-form-group">

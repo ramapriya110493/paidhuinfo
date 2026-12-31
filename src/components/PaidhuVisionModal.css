@@ -1,0 +1,268 @@
+/* ==========================================================================
+   The Paidhu Vision — Founder Story & About Us Modal
+   ========================================================================== */
+.pv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(6, 8, 12, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.pv-modal-card {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  background: #ffffff;
+  color: #1f242d;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(197, 168, 83, 0.4);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.pv-modal-hero {
+  position: relative;
+  background: linear-gradient(135deg, #090b10 0%, #151b26 100%);
+  color: #ffffff;
+  padding: 2rem 2.2rem 1.8rem;
+  border-bottom: 2px solid #c5a853;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.pv-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4af37;
+  margin-bottom: 0.55rem;
+}
+
+.pv-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pv-subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.pv-close-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pv-close-btn:hover {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #0a0a0a;
+}
+
+.pv-modal-body {
+  padding: 2rem 2.2rem 2.2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.pv-intro-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.pv-intro-copy p,
+.pv-story-block p {
+  margin: 0 0 0.9rem;
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: #363c46;
+}
+
+.pv-intro-copy p:last-child,
+.pv-story-block p:last-child {
+  margin-bottom: 0;
+}
+
+.pv-lead {
+  font-size: 1.08rem !important;
+  font-weight: 600;
+  color: #10141c !important;
+  border-left: 3px solid #c5a853;
+  padding-left: 1rem;
+}
+
+.pv-intro-media {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  aspect-ratio: 4 / 3;
+}
+
+.pv-intro-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pv-story-block {
+  padding: 1.45rem 1.6rem;
+  background: #faf9f6;
+  border: 1px solid #ebe6dc;
+  border-radius: 8px;
+}
+
+.pv-section-heading {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #10141c;
+  letter-spacing: -0.015em;
+}
+
+.pv-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pv-why-card {
+  padding: 1.3rem 1.15rem;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pv-why-card:hover {
+  transform: translateY(-2px);
+  border-color: #c5a853;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.pv-why-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(197, 168, 83, 0.16);
+  color: #805d21;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.pv-why-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #10141c;
+}
+
+.pv-why-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #4f5662;
+}
+
+.pv-cta-bar {
+  padding: 1.35rem 1.6rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0d1118 0%, #1c2433 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pv-closing-line {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f3e887;
+}
+
+.pv-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3e887 0%, #c5a853 100%);
+  color: #0a0a0a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.pv-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+@media (max-width: 768px) {
+  .pv-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .pv-modal-hero {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .pv-modal-body {
+    padding: 1.35rem 1.25rem 1.6rem;
+    gap: 1.3rem;
+  }
+
+  .pv-intro-grid,
+  .pv-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pv-cta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pv-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
